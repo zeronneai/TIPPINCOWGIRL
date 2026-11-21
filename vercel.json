@@ -54,9 +54,22 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/send-gift",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/gift/:code",
+      "destination": "/api/gift?view=:code"
+    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
@@ -72,6 +85,12 @@
       "source": "/blowouts",
       "destination": "/brimsandblowouts",
       "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/gift?cron=reminders",
+      "schedule": "17 16 * * *"
     }
   ]
 }

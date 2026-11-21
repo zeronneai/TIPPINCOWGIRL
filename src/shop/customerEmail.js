@@ -43,6 +43,7 @@ import { STORE_HOURS } from "../business.js";
 import { addressLines, buildHatImageUrl, esc, money, parseCartFromMetadata } from "./orderEmail.js";
 import { findBase, findSize, hatParts } from "./pricing.js";
 import { engravingRows } from "./engravingText.js";
+import { giftBlockHtml, giftBlockText } from "./giftEmail.js";
 
 // ---------------------------------------------------------------------------
 // TODO(fulfillment): REPLACE THIS ONCE DEBORAH CONFIRMS A REAL TURNAROUND.
@@ -139,9 +140,11 @@ export function customerHatRows(line) {
 
 /**
  * @param session  a Stripe checkout.session object (paid)
+ * @param gift     optional { count, sendUrl }: the gift cards this order came
+ *                 with (src/shop/giftCards.js), shown as a "gift a friend" block
  * @returns {{subject: string, html: string, text: string}}
  */
-export function buildCustomerEmail({ session }) {
+export function buildCustomerEmail({ session, gift = null }) {
   const s = session || {};
   const md = s.metadata || {};
   const { cart } = parseCartFromMetadata(md);
@@ -294,6 +297,7 @@ ${totalsRow("Subtotal", money(subtotal))}${discount.amount ? totalsRow(discountL
             </td>
           </tr>
 
+${gift ? giftBlockHtml(gift) : ""}
           <tr>
             <td style="padding: 26px 24px 0 24px;">
               ${sectionLabel("Shipping to")}
@@ -377,6 +381,7 @@ ${nextStep(esc(FULFILLMENT_NOTE))}${nextStep("If she needs to check anything abo
     `  Shipping: ${shippingLabel}`,
     `  Total paid: ${money(total)}`,
     "",
+    ...(gift ? giftBlockText(gift) : []),
     "SHIPPING TO",
     address.length
       ? address.map((l) => `  ${l}`).join("\n")

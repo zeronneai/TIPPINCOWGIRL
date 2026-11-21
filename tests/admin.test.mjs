@@ -261,6 +261,14 @@ test("the portal never sends anything itself: no fetch, no email or WhatsApp API
       assert.equal((text.match(/\bfetch\(/g) || []).length, 4, f);
       text = text.replace(/\bfetch\("\/api\/content"/, "").replace(/\bfetch\(up\.url/g, "").replace(/\bfetch\(i\.url\)/, "");
     }
+    // the Gift cards screen talks only to our own /api/gift (staff checked on
+    // the server, which does the emailing); "resend" there is the name of an
+    // action, and WhatsApp is a wa.me link the person clicks, never an API
+    if (f.endsWith(`${path.sep}GiftCardsScreen.jsx`)) {
+      assert.equal((text.match(/\bfetch\(/g) || []).length, 1, f);
+      assert.match(text, /fetch\("\/api\/gift", \{/);
+      text = text.replace(/\bfetch\("\/api\/gift"/, "").replace(/action: "resend"/g, "");
+    }
     assert.doesNotMatch(text, /\bfetch\(|XMLHttpRequest|sendBeacon|graph\.facebook|api\.whatsapp|resend|sendgrid|nodemailer/i, f);
   }
 });

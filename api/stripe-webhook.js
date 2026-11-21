@@ -67,6 +67,8 @@ import { buildCustomerEmail } from "../src/shop/customerEmail.js";
 import { buildOrderEmail } from "../src/shop/orderEmail.js";
 import { saveOrder } from "./_lib/orders.js";
 import { markPromoRedeemed } from "./_lib/promos.js";
+import { ensureCardsForSession, paidWithGift, redeemFromSession, sendUrlFor } from "./_lib/giftcards.js";
+import { giftStatus } from "../src/shop/giftCards.js";
 import { buildTicketEmail, buildTicketNotice, isTicketSession, markPaid, seatsRemaining } from "./_lib/tickets.js";
 import { getTicketedEvent } from "../src/events/ticketed.js";
 import { buildCartReminderEmail, shouldSendCartReminder } from "../src/shop/cartReminderEmail.js";
@@ -194,6 +196,24 @@ export default async function handler(req, res) {
     }
   }
 
+  // ---- 0c. gift cards (src/shop/giftCards.js). ------------------------------
+  // Paid WITH a gift card: that card is now used, and no new ones are made.
+  // Otherwise one $25 card per hat, for the buyer to send to a friend; the
+  // confirmation below carries the link. Never blocks the emails.
+  let gift = null;
+  try {
+    if (paidWithGift(session)) {
+      const r = await redeemFromSession(session);
+      if (!r.marked) console.warn(`[webhook] gift card ${session.metadata.gift} on ${session.id} not marked used: ${r.reason}`);
+    } else {
+      const made = await ensureCardsForSession(session);
+      const unsent = (made?.cards || []).filter((c) => giftStatus(c) === "unsent").length;
+      if (made?.token && unsent) gift = { count: unsent, sendUrl: sendUrlFor(made.token, resolveOrigin(req)) };
+    }
+  } catch (err) {
+    console.error(`[webhook] gift cards for ${session.id} failed:`, err?.message || err);
+  }
+
   try {
     const resendKey = process.env.RESEND_API_KEY;
     const to = process.env.ORDER_NOTIFICATION_EMAIL;
@@ -231,7 +251,7 @@ export default async function handler(req, res) {
       if (!customerTo) {
         console.warn(`[webhook] no customer email on ${session.id}, skipping the confirmation.`);
       } else {
-        const confirmation = buildCustomerEmail({ session });
+        const confirmation = buildCustomerEmail({ session, gift });
         // Replies go to Deborah, not to the no-reply sending address, so
         // "wait, my address is wrong" lands somewhere a human reads.
         const { error: confirmError } = await resend.emails.send({

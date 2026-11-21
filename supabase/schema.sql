@@ -588,3 +588,58 @@ create policy "staff read promo allowlist" on public.promo_allowlist
 revoke all on public.promo_allowlist from anon;
 revoke insert, update, delete, truncate on public.promo_allowlist from authenticated;
 grant select on public.promo_allowlist to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Gift cards ("Buy a hat, gift a friend $25"). Rules: src/shop/giftCards.js.
+--
+--   online     one row per hat in a paid order (the webhook), unsent until
+--              the buyer types a friend on the thank you page or the link in
+--              their confirmation email. giver_session + seq keep a repeated
+--              Stripe delivery from making more cards.
+--   in_store   Deborah registers the sale in the portal and sends it there.
+--
+-- Written only by the server (service role, api/gift.js and the webhook).
+-- Staff read it in the portal. Run this block once in the SQL editor.
+-- ---------------------------------------------------------------------------
+create table if not exists public.gift_cards (
+  id                 uuid primary key default gen_random_uuid(),
+  code               text not null unique,
+  amount_cents       integer not null default 2500,
+  source             text not null default 'online' check (source in ('online', 'in_store')),
+  giver_name         text,
+  giver_email        text,
+  giver_phone        text,
+  giver_session      text,
+  seq                integer not null default 1,
+  send_token         text,
+  recipient_name     text,
+  recipient_email    text,
+  recipient_phone    text,
+  note               text,
+  sent_at            timestamptz,
+  sent_via           text,
+  expires_at         timestamptz,
+  redeemed_at        timestamptz,
+  redeemed_session   text,
+  redeemed_via       text,
+  voided_at          timestamptz,
+  reminded_at        timestamptz,
+  giver_nudged_at    timestamptz,
+  created_by         text,
+  created_at         timestamptz not null default now(),
+  unique (giver_session, seq)
+);
+
+create index if not exists gift_cards_token_idx on public.gift_cards (send_token);
+create index if not exists gift_cards_recipient_idx on public.gift_cards (lower(recipient_email));
+create index if not exists gift_cards_created_idx on public.gift_cards (created_at desc);
+
+alter table public.gift_cards enable row level security;
+
+drop policy if exists "staff read gift cards" on public.gift_cards;
+create policy "staff read gift cards" on public.gift_cards
+  for select to authenticated using (public.is_staff());
+
+revoke all on public.gift_cards from anon;
+revoke insert, update, delete, truncate on public.gift_cards from authenticated;
+grant select on public.gift_cards to authenticated;

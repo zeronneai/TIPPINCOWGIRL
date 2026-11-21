@@ -85,6 +85,7 @@ const P = {
   spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18",
   inbox: "M4 13l2.5-7.5a1 1 0 0 1 1-.5h9a1 1 0 0 1 1 .5L20 13v5.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 13h4.5l1 2h5l1-2H20",
   move: "M5 12h14M14 7l5 5-5 5",
+  gift: "M4 10.5h16V20H4zM3 7.5h18v3H3zM12 7.5V20M12 7.5c-1.2-2.6-4.6-3.4-4.6-1.2 0 1.4 2.4 1.2 4.6 1.2zM12 7.5c1.2-2.6 4.6-3.4 4.6-1.2 0 1.4-2.4 1.2-4.6 1.2z",
   ticket: "M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4zM14.5 6v12",
   video: "M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM10 9.5v5l4.5-2.5z",
   web: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9M12 3C9.6 5.6 8.4 8.6 8.4 12s1.2 6.4 3.6 9",
@@ -189,6 +190,7 @@ const SECTIONS = [
   { id: "bookings", href: "/admin/bookings", label: "Bookings", icon: "bookings" },
   { id: "calendar", href: "/admin/calendar", label: "Calendar", icon: "calendar" },
   { id: "tickets", href: "/admin/tickets", label: "Tickets", icon: "ticket" },
+  { id: "gifts", href: "/admin/gifts", label: "Gift cards", short: "Gifts", icon: "gift" },
   { id: "content", href: "/admin/content", label: "Content", icon: "video" },
   { id: "website", href: "/admin/website", label: "Website", icon: "web" },
 ];
@@ -288,7 +290,7 @@ export function Shell({ staff, onSignOut, section, newBookings = 0, children }) 
         {SECTIONS.map((s) => (
           <a key={s.id} href={s.href} aria-current={section === s.id ? "page" : undefined} data-tab={s.id}>
             <Icon name={s.icon} size={22} />
-            {s.label}
+            {s.short || s.label}
             {s.id === "bookings" && newBookings > 0 && (
               <span className="ad-tab-badge" data-testid="new-bookings-badge-tab">
                 {newBookings}

@@ -9,7 +9,7 @@
 //
 // Request body: { cart: [ { hatType, baseId, featherId, cordId, cordColor,
 // stitchingNote, budSize, budColor, matchesColor, size, quantity }, ... ],
-//                 promo?: { code, email } }
+//                 promo?: { code, email } }   (code may be a TC-XXXXXX gift card)
 // (the exact field list is CONFIG_FIELDS in pricing.js; brand fields are
 // accepted and ignored while BRANDS_ENABLED is off)
 //
@@ -43,6 +43,8 @@ import { encodeOrderMetadata } from "../src/shop/orderMetadata.js";
 import { buildOrder, pickConfig, validateCart } from "../src/shop/pricing.js";
 import { PROMO_MESSAGES, PROMO_METADATA_KEY, normalizePromoCode } from "../src/shop/promos.js";
 import { checkPromo } from "./_lib/promos.js";
+import { GIFT_EMAIL_METADATA_KEY, GIFT_MESSAGES, GIFT_METADATA_KEY, isGiftCode } from "../src/shop/giftCards.js";
+import { checkGiftCard, ensureGiftCoupon } from "./_lib/giftcards.js";
 
 // Minutes an unpaid Stripe page stays open before it expires and the
 // abandoned cart reminder can go out. Stripe allows 30 to 1440.
@@ -145,7 +147,19 @@ export default async function handler(req, res) {
   // email, so the person who pays is the person on the list.
   let promo = null;
   const promoInput = payload.promo && typeof payload.promo === "object" ? payload.promo : null;
-  if (promoInput && normalizePromoCode(promoInput.code)) {
+  // ---- gift card (optional, same "Have a code?" field) ---------------------
+  // A TC-XXXXXX code is a $25 gift card (src/shop/giftCards.js): only for the
+  // email it was sent to, only for someone who has never ordered, and a
+  // purchase made with one does not create new cards (the webhook reads
+  // metadata.gift). It replaces a promo: Stripe takes one discount.
+  let gift = null;
+  if (promoInput && isGiftCode(promoInput.code)) {
+    const check = await checkGiftCard(promoInput.code, promoInput.email);
+    if (!check.ok) return json(res, 400, { error: "Gift card refused", promoError: GIFT_MESSAGES[check.reason] || GIFT_MESSAGES.unavailable, promoReason: check.reason });
+    gift = check;
+    metadata[GIFT_METADATA_KEY] = gift.card.code;
+    metadata[GIFT_EMAIL_METADATA_KEY] = gift.email;
+  } else if (promoInput && normalizePromoCode(promoInput.code)) {
     let check;
     try {
       check = await checkPromo(promoInput.code, promoInput.email);
@@ -168,6 +182,7 @@ export default async function handler(req, res) {
 
   try {
     const stripe = new Stripe(secretKey);
+    const giftCoupon = gift ? await ensureGiftCoupon(stripe) : null;
     const params = {
       mode: "payment",
       line_items: order.items.map((item) => ({
@@ -203,6 +218,7 @@ export default async function handler(req, res) {
       // goes out the same day instead of 24 hours later.
       ...reminderExtras,
       ...(promo ? { discounts: [{ coupon: promo.promo.coupon }], customer_email: promo.email } : {}),
+      ...(gift ? { discounts: [{ coupon: giftCoupon }], customer_email: gift.email } : {}),
     };
     let session;
     try {
@@ -223,6 +239,10 @@ export default async function handler(req, res) {
   } catch (err) {
     // A coupon that expired, was deleted or never created in this Stripe
     // account: say the code is not active rather than "checkout failed".
+    if (gift && /coupon|discount/i.test(`${err?.param || ""} ${err?.message || ""}`)) {
+      console.error("[checkout] Stripe refused the gift card coupon:", err?.message || err);
+      return json(res, 400, { error: "Gift card refused", promoError: GIFT_MESSAGES.unavailable, promoReason: "unavailable" });
+    }
     if (promo && /coupon|discount/i.test(`${err?.param || ""} ${err?.message || ""}`)) {
       console.error("[checkout] Stripe refused the promo coupon:", err?.message || err);
       return json(res, 400, { error: "Promo code refused", promoError: PROMO_MESSAGES.expired, promoReason: "expired" });

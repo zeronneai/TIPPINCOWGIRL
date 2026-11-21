@@ -8,6 +8,7 @@ import Dashboard from "./Dashboard.jsx";
 import OrderDetail from "./OrderDetail.jsx";
 import OrdersList from "./OrdersList.jsx";
 import TicketsList from "./TicketsList.jsx";
+import GiftCardsScreen from "./GiftCardsScreen.jsx";
 import WebsiteScreen from "./WebsiteScreen.jsx";
 import ContentScreen from "./ContentScreen.jsx";
 import { excludeDemo } from "./format.js";
@@ -25,6 +26,7 @@ import { Bare, DemoProvider, Shell, logo, useDemo } from "./ui.jsx";
 //   /admin/bookings/<id>    one request: contact, event, status, notes
 //   /admin/calendar         event dates by month
 //   /admin/tickets          ticketed events: who bought, folio, check in
+//   /admin/gifts            $25 gift cards: online and in store, WhatsApp/email
 //   /admin/website          site visits, from Roots Engine (api/web-stats.js)
 //   /admin/content          social posts to approve, from Roots Engine (api/content.js)
 //
@@ -77,6 +79,7 @@ function route(path) {
   if (path === "/admin/bookings") return { section: "bookings", screen: "bookings" };
   if (path === "/admin/calendar") return { section: "calendar", screen: "calendar" };
   if (path === "/admin/tickets") return { section: "tickets", screen: "tickets" };
+  if (path === "/admin/gifts") return { section: "gifts", screen: "gifts" };
   if (path === "/admin/website") return { section: "website", screen: "website" };
   if (path === "/admin/content") return { section: "content", screen: "content" };
   return { section: "dashboard", screen: "dashboard" };
@@ -175,6 +178,7 @@ function Gate({ path }) {
       {r.screen === "bookings" && <BookingsList onChanged={bump} />}
       {r.screen === "calendar" && <CalendarScreen onChanged={bump} />}
       {r.screen === "tickets" && <TicketsList />}
+      {r.screen === "gifts" && <GiftCardsScreen />}
       {r.screen === "website" && <WebsiteScreen />}
       {r.screen === "content" && <ContentScreen />}
       {r.screen === "dashboard" && <Dashboard />}

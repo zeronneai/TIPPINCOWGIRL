@@ -4,6 +4,8 @@ import { useCart } from "./cart.jsx";
 import { useDialog } from "./useDialog.js";
 import { FREE_SHIPPING_MIN_QTY, MAX_QUANTITY, MIN_QUANTITY, buildOrder, formatCents, pickConfig } from "./pricing.js";
 import { findPromo, normalizePromoCode } from "./promos.js";
+import { GIFT_AMOUNT_CENTS, isGiftCode, normalizeGiftCode } from "./giftCards.js";
+import { readSavedGift } from "./giftSaved.js";
 import { pixel } from "../metaPixel.js";
 
 // ---------------------------------------------------------------------------
@@ -130,6 +132,7 @@ const promoInput = {
 
 function PromoField({ open, onToggle, code, email, error, onCode, onEmail }) {
   const known = findPromo(code);
+  const gift = isGiftCode(code);
   return (
     <div style={{ marginTop: 14 }}>
       <button type="button" onClick={onToggle} aria-expanded={open} style={{ ...rowAction, fontSize: 13.5 }}>
@@ -151,7 +154,7 @@ function PromoField({ open, onToggle, code, email, error, onCode, onEmail }) {
             />
           </label>
           <label style={{ display: "grid", gap: 4, fontSize: 12.5, fontWeight: 800, color: "#4a3a2c" }}>
-            Email you entered with
+            {gift ? "Email your gift card was sent to" : "Email you entered with"}
             <input
               type="email"
               value={email}
@@ -162,6 +165,11 @@ function PromoField({ open, onToggle, code, email, error, onCode, onEmail }) {
               style={promoInput}
             />
           </label>
+          {gift && !error && (
+            <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--teal)", fontWeight: 700 }}>
+              $25 gift card. It comes off at checkout.
+            </p>
+          )}
           {known && !error && (
             <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--teal)", fontWeight: 700 }}>
               {known.blurb} Applied at checkout.
@@ -193,6 +201,16 @@ export default function CartDrawer({ canEdit = true, onAddAnother }) {
   const [promoError, setPromoError] = useState("");
 
   useDialog(cartOpen, closeCart, panelRef, returnRef);
+  // a friend's gift card from /gift/<code> waits in the code field
+  useEffect(() => {
+    if (!cartOpen || promoCode) return;
+    const saved = readSavedGift();
+    if (saved) {
+      setPromoCode(saved);
+      setPromoOpen(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartOpen]);
   useEffect(() => {
     if (cartOpen) {
       setStatus("idle");
@@ -227,7 +245,7 @@ export default function CartDrawer({ canEdit = true, onAddAnother }) {
     setErrorMsg("");
     setLineErrors({});
     setPromoError("");
-    const code = normalizePromoCode(promoCode);
+    const code = isGiftCode(promoCode) ? normalizeGiftCode(promoCode) : normalizePromoCode(promoCode);
     try {
       pixel("InitiateCheckout", { value: order.total / 100, currency: "USD", num_items: order.totalQuantity });
       const res = await fetch("/api/create-checkout-session", {
@@ -338,6 +356,12 @@ export default function CartDrawer({ canEdit = true, onAddAnother }) {
                   {order.freeShippingApplied ? "FREE SHIPPING" : fmt(order.shipping)}
                 </span>
               </div>
+              {isGiftCode(promoCode) && (
+                <div style={totalLine} data-gift-line>
+                  <span style={{ color: "#4a3a2c" }}>Gift card {normalizeGiftCode(promoCode)}</span>
+                  <span style={{ fontWeight: 700, color: "var(--teal)" }}>-{fmt(GIFT_AMOUNT_CENTS)}</span>
+                </div>
+              )}
               {order.totalQuantity < FREE_SHIPPING_MIN_QTY && (
                 <p style={{ margin: "2px 0 0", fontSize: 12.5, lineHeight: 1.5, color: "#6f5b48" }}>
                   Add one more hat and shipping is on us.
@@ -356,7 +380,7 @@ export default function CartDrawer({ canEdit = true, onAddAnother }) {
                 }}
               >
                 <span>Total</span>
-                <span style={{ color: "var(--coral-deep)" }}>{fmt(order.total)}</span>
+                <span style={{ color: "var(--coral-deep)" }}>{fmt(isGiftCode(promoCode) ? Math.max(order.total - GIFT_AMOUNT_CENTS, 0) : order.total)}</span>
               </div>
             </div>
 

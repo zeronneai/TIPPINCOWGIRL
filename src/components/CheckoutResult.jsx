@@ -14,8 +14,18 @@ import { useEffect, useRef } from "react";
 import { useCart } from "../shop/cart.jsx";
 import { buildOrder } from "../shop/pricing.js";
 import { pixel } from "../metaPixel.js";
+import GiftSender from "./GiftSender.jsx";
+import { clearSavedGift } from "../shop/giftSaved.js";
 
-export const CHECKOUT_ROUTES = ["/order-confirmed", "/checkout-cancelled"];
+export const CHECKOUT_ROUTES = ["/order-confirmed", "/checkout-cancelled", "/send-gift"];
+
+const readQuery = () => {
+  try {
+    return Object.fromEntries(new URLSearchParams(window.location.search));
+  } catch {
+    return {};
+  }
+};
 
 function Shell({ kicker, title, children }) {
   return (
@@ -66,8 +76,19 @@ export default function CheckoutResult({ path }) {
       const order = buildOrder(cart || []);
       pixel("Purchase", { value: order.total / 100, currency: "USD", num_items: order.totalQuantity });
       clearCart();
+      // a gift card used on this order is spent
+      clearSavedGift();
     }
   }, [confirmed, clearCart, cart]);
+
+  // /send-gift?t=...: the link in the confirmation email
+  if (path === "/send-gift")
+    return (
+      <Shell kicker="Gift a friend" title="Send your $25">
+        <p style={P}>Every hat comes with a $25 gift card for a friend who has never ordered from us. Tell us who.</p>
+        <GiftSender query={{ t: readQuery().t || "" }} />
+      </Shell>
+    );
 
   if (confirmed)
     return (
@@ -80,6 +101,7 @@ export default function CheckoutResult({ path }) {
           Deborah reaches out personally with your build details and a shipping update. Keep an eye on
           your email and your phone.
         </p>
+        <GiftSender query={{ session_id: readQuery().session_id || "" }} compact />
         <a href="/" className="tc-btn" style={{ marginTop: 10 }}>
           Back to the bar
         </a>

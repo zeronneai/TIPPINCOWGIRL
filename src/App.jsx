@@ -4,6 +4,7 @@ import { scrubEvent } from "./analytics.js";
 import { pixel, pixelPageView } from "./metaPixel.js";
 import { CONTACT_EMAIL, STORE_HOURS } from "./business.js";
 import CheckoutResult, { CHECKOUT_ROUTES } from "./components/CheckoutResult.jsx";
+import GiftNotice from "./components/GiftNotice.jsx";
 import TrustPage, { TRUST_ROUTES } from "./components/TrustPages.jsx";
 import { BOOKING_ENDPOINT, BOOKING_ENDPOINT_READY, EVENTS, PROCESS_VIDEOS, REMOTE_MEDIA } from "./hat/data.js";
 import { mirrorBooking } from "./booking/mirror.js";
@@ -2008,6 +2009,7 @@ function Site() {
         }}
       />
       <Nav onBook={openBooking} />
+      <GiftNotice />
       {checkoutRoute ? (
         <CheckoutResult path={checkoutRoute} />
       ) : trustRoute ? (

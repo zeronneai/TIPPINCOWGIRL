@@ -58,7 +58,8 @@ export function discountOf(session) {
   const s = session || {};
   const n = Number(s.total_details?.amount_discount);
   const amount = Number.isFinite(n) && n > 0 ? n : 0;
-  const code = normalizePromoCode(s.metadata?.[PROMO_METADATA_KEY]) || null;
+  // a gift card (src/shop/giftCards.js) rides under its own key
+  const code = normalizePromoCode(s.metadata?.[PROMO_METADATA_KEY] || s.metadata?.gift) || null;
   return { amount, code: amount || code ? code : null };
 }
 
