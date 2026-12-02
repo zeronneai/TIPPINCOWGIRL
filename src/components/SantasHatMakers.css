@@ -243,6 +243,43 @@
 .byb--xmas .xm-toys h2 {
   color: #1f5a3c;
 }
+.byb--xmas .byb-stage-media img {
+  object-position: 50% 0%;
+}
+.xm-toys {
+  scroll-margin-top: 16px;
+}
+.xm-h3 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  color: #1f5a3c;
+}
+.xm-rules {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.xm-ideas {
+  display: grid;
+  gap: 6px;
+}
+.xm-ideas details {
+  background: #fffaf0;
+  border: 1.5px solid rgba(31, 90, 60, 0.3);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.xm-ideas summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1f5a3c;
+}
+.xm-ideas p {
+  margin: 6px 0 2px;
+}
 .xm-raffle {
   margin-top: 10px;
 }

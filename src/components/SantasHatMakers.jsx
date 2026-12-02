@@ -100,12 +100,40 @@ const INCLUDED = [
   { icon: "☕", title: "Hot cocoa", text: "A warm cup for every little hat maker." },
 ];
 
+// The toy drive rules and gift ideas, from the hospital toy drive's own guide.
+const TOY_RULES = [
+  "All toys must be brand new and unwrapped",
+  "No medical toys or weapon toys",
+  "Nothing that breaks easily or takes batteries",
+  "No food, candy or drinks",
+  "No scented items",
+];
+
+const GIFT_IDEAS = [
+  {
+    ages: "Babies and tots, 1 to 4",
+    items: "Sensory toys (rattles, soft board books, shape stackers, light up toys, teethers), big size Lego sets, Barbie and baby dolls, monster trucks, soft soccer balls and footballs",
+  },
+  {
+    ages: "Littles, 5 to 9",
+    items: "Lego sets, Barbies and action figures, Hot Wheels and tracks, monster trucks, coloring books, art supplies (Crayola crayons, markers), toy tool kits, wooden blocks",
+  },
+  {
+    ages: "Big kiddos, 10 to 13",
+    items: "Advanced Lego sets, Barbie and Bratz dolls, action figures, art supplies (color pencils, sketchbooks, watercolors, paintbrushes), coloring books, board games, Rubik's cubes",
+  },
+  {
+    ages: "Teens, 13 and up",
+    items: "Board games, puzzles and card games, art supplies (charcoal sets, watercolors, sketchbooks, color pencils), accessories (bracelets, sunglasses), electronics (wired headphones, digital cameras, speakers), knitting and crochet kits, keychain making kits, diamond painting",
+  },
+];
+
 // The raffle for the toy drive: what each business put in, in Deborah's words.
 const PRIZES = [
   { who: "Tippin Cowgirl", what: "$150 gift card" },
   { who: "House of Beauty", what: "$150 gift card" },
   { who: "Magenta Room", what: "$100 gift card or two Christmas centerpieces" },
-  { who: "Tailored Creations", what: "Medium Christmas charcuterie board" },
+  { who: "Taylor'd Creations", what: "Medium Christmas charcuterie board" },
   { who: "Sun City Brew", what: "Four drink vouchers" },
   { who: "Beauty by Grace", what: "Hair care basket and a haircut" },
 ];
@@ -160,7 +188,8 @@ const CONTENT = {
     { b: EVENT.dateLabel, span: EVENT.timeLabel },
     { b: "Elves 2 to 4 PM", span: "Come early to meet them" },
   ],
-  // the flyer's Christmas tree, out of focus, so the title reads on top
+  // Santa, Mrs. Claus and the elf at the hat bar (photo from Deborah), with
+  // pine green below so the title reads on top
   media: { poster: "/events/santas-little-hat-makers/hero.jpg" },
   heroCta: "Reserve your spot",
   marquee: "✦ Hat decorating ✦ Meet the elves ✦ Elf makeovers ✦ Hot cocoa ✦ Christmas treats ✦ Toy drive ✦ Santa's Little Hat Makers",
@@ -204,13 +233,17 @@ const CONTENT = {
     ),
   },
   extra: (
-    <section className="byb-card xm-toys" aria-labelledby="xm-toys-h">
+    <section className="byb-card xm-toys" id="toy-drive" aria-labelledby="xm-toys-h">
       <h2 id="xm-toys-h">
         <span aria-hidden>🎁</span> Toy drive
       </h2>
       <p>
-        We're collecting toys for <b>El Paso Children's Hospital</b>. Bring a new, unwrapped toy. Anyone can stop by to donate, even without a
-        ticket to the event.
+        We're collecting toys for <b>El Paso Children's Hospital</b>, for kids from babies to teens. Anyone can donate, even without a ticket to
+        the event.
+      </p>
+      <p className="byb-special">
+        <b>Drop your toy off at Tippin' Cowgirl</b> (The Shoppes at Solana) to get your raffle entry. Toys dropped off anywhere else don't count
+        for the raffle.
       </p>
       <p className="xm-raffle">
         <b>Each toy donated gets one raffle entry</b> for the full holiday prize bundle:
@@ -223,6 +256,21 @@ const CONTENT = {
           </li>
         ))}
       </ul>
+      <h3 className="xm-h3">Toy guidelines</h3>
+      <ul className="xm-rules">
+        {TOY_RULES.map((r) => (
+          <li key={r}>{r}</li>
+        ))}
+      </ul>
+      <h3 className="xm-h3">Gift ideas by age</h3>
+      <div className="xm-ideas">
+        {GIFT_IDEAS.map((g, i) => (
+          <details key={g.ages} open={i === 0}>
+            <summary>{g.ages}</summary>
+            <p>{g.items}</p>
+          </details>
+        ))}
+      </div>
     </section>
   ),
   form: {
@@ -239,6 +287,17 @@ const CONTENT = {
     "Santa's Little Hat Makers at Tippin' Cowgirl. Bring your ticket number. The elves are there from 2 to 4 PM only. Each ticket covers one child: a hat to customize, treats, hot cocoa, a meet and greet with the elves and an elf makeover. Toy drive: bring a new, unwrapped toy for El Paso Children's Hospital.",
 };
 
+/** /hatmakers#toy-drive (and /toydrive) lands on the toy drive once the page has drawn. */
+function useHashScroll() {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return undefined;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 350);
+    return () => clearTimeout(t);
+  }, []);
+}
+
 export default function SantasHatMakers({ path }) {
+  useHashScroll();
   return <TicketedEvent event={EVENT} content={CONTENT} path={path} />;
 }

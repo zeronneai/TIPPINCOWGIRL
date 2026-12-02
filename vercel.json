@@ -104,6 +104,11 @@
       "source": "/kids",
       "destination": "/hatmakers",
       "permanent": false
+    },
+    {
+      "source": "/toydrive",
+      "destination": "/hatmakers#toy-drive",
+      "permanent": false
     }
   ],
   "crons": [
