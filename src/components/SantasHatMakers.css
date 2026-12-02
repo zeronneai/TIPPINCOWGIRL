@@ -280,6 +280,23 @@
 .xm-ideas p {
   margin: 6px 0 2px;
 }
+.xm-ideas--d {
+  display: none;
+}
+.xm-ideas--d > div {
+  background: #fffaf0;
+  border: 1.5px solid rgba(31, 90, 60, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.xm-ideas--d b {
+  color: #1f5a3c;
+}
+.xm-ideas--d p {
+  margin: 4px 0 0;
+}
 .xm-raffle {
   margin-top: 10px;
 }
@@ -324,5 +341,214 @@
     opacity: 1;
     transform: none;
     animation: none;
+  }
+}
+
+/* =============================================================================
+   Desktop (1024px and up): use the width.
+   Stage: text on the left, the photo of Santa, Mrs. Claus and the elf framed
+   on the right like a postcard. Body: the story on the left, the ticket form
+   on the right, sticky, so "Reserve your spot" is always one glance away.
+   ============================================================================= */
+@media (min-width: 1024px) {
+  /* ---- stage ---- */
+  .byb--xmas .byb-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    min-height: min(92vh, 860px);
+    padding: 110px clamp(40px, 6vw, 110px) 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow: visible;
+    text-align: left;
+  }
+  .byb--xmas .byb-stage-shade {
+    display: none;
+  }
+  .byb--xmas .byb-stage-media,
+  .byb--xmas .byb-stage-media--still {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 520px);
+    aspect-ratio: 1000 / 1130;
+    background: #fffaf0 url("/events/santas-little-hat-makers/hero-desk.jpg") center / cover no-repeat;
+    border: 14px solid #fffaf0;
+    border-bottom-width: 64px;
+    border-radius: 6px;
+    transform: rotate(2.2deg);
+    box-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.25),
+      0 30px 70px rgba(0, 0, 0, 0.55);
+    animation: xm-sway 7s ease-in-out infinite;
+  }
+  .byb--xmas .byb-stage-media::before {
+    display: none;
+  }
+  .byb--xmas .byb-stage-media img,
+  .byb--xmas .byb-stage-media video {
+    display: none;
+  }
+  /* the caption on the postcard */
+  .byb--xmas .byb-stage-media::after {
+    content: "Santa, Mrs. Claus and the elves at the hat bar";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -44px;
+    text-align: center;
+    font-family: "Alfa Slab One", serif;
+    font-size: 15px;
+    color: var(--xm-red-deep);
+  }
+  .byb--xmas .byb-stage-in {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 620px;
+    padding: 0;
+  }
+  .byb--xmas .byb-title {
+    font-size: clamp(52px, 5.4vw, 84px);
+    line-height: 0.95;
+  }
+  .byb--xmas .byb-sub {
+    font-size: 22px;
+  }
+  .byb--xmas .byb-stage .byb-facts {
+    justify-content: flex-start;
+  }
+  .byb--xmas .byb-stage .byb-facts li {
+    max-width: 230px;
+    padding: 12px 14px;
+  }
+  .byb--xmas .byb-stage .byb-facts b {
+    font-size: 16px;
+  }
+  .byb--xmas .byb-stage .byb-facts span {
+    font-size: 14px;
+  }
+  .byb--xmas .byb-btn--hero {
+    font-size: 19px;
+    padding: 16px 30px;
+  }
+  .byb--xmas .byb-stage .byb-logo {
+    top: 74px;
+    left: clamp(40px, 6vw, 110px);
+    transform: none;
+  }
+
+  /* ---- body: story on the left, ticket form on the right ---- */
+  .byb--xmas .byb-wrap {
+    max-width: 1240px;
+    padding: 0 clamp(32px, 4vw, 56px);
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 400px;
+    grid-template-areas:
+      "intro intro buy"
+      "flyer deal  buy"
+      "toys  toys  buy"
+      "foot  foot  buy";
+    column-gap: 28px;
+    row-gap: 22px;
+    align-items: start;
+    margin-top: 36px;
+  }
+  .byb--xmas .byb-wrap > * {
+    margin: 0;
+  }
+  .byb--xmas .byb-intro {
+    grid-area: intro;
+  }
+  .byb--xmas .byb-flyer {
+    grid-area: flyer;
+  }
+  .byb--xmas .byb-flyer img {
+    transform: rotate(-2deg);
+  }
+  .byb--xmas .byb-deal {
+    align-self: stretch;
+  }
+  .byb--xmas .byb-deal {
+    grid-area: deal;
+  }
+  .byb--xmas .xm-toys {
+    grid-area: toys;
+  }
+  .byb--xmas .byb-foot {
+    grid-area: foot;
+    text-align: left;
+  }
+  .byb--xmas .byb-buy {
+    grid-area: buy;
+    position: sticky;
+    top: 24px;
+  }
+  .byb--xmas .byb-intro p {
+    font-size: 16px;
+  }
+
+  /* what's included: one row of five */
+  .xm-included {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .xm-included li:first-child {
+    grid-column: auto;
+  }
+  .xm-included li {
+    padding: 14px 12px;
+  }
+
+  /* toy drive: prizes and ideas side by side */
+  .xm-prizes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* gift ideas: four open cards in a row instead of the tap to open list */
+  .xm-ideas--m {
+    display: none;
+  }
+  .xm-ideas--d {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .xm-rules {
+    columns: 2;
+    column-gap: 24px;
+  }
+}
+
+@keyframes xm-sway {
+  0%,
+  100% {
+    transform: rotate(2.2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .byb--xmas .byb-stage-media {
+    animation: none;
+  }
+}
+
+/* narrower desktops (laptops, tablets sideways): fewer columns so nothing gets cramped */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .byb--xmas .byb-wrap {
+    grid-template-columns: 220px minmax(0, 1fr) 360px;
+  }
+  .xm-included {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .xm-included li:first-child {
+    grid-column: span 2;
+  }
+  .xm-prizes,
+  .xm-ideas--d {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

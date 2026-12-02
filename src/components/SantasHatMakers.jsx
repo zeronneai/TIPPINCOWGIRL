@@ -263,12 +263,21 @@ const CONTENT = {
         ))}
       </ul>
       <h3 className="xm-h3">Gift ideas by age</h3>
-      <div className="xm-ideas">
+      {/* phones: tap to open; desktop (CSS): four open cards in a row */}
+      <div className="xm-ideas xm-ideas--m">
         {GIFT_IDEAS.map((g, i) => (
           <details key={g.ages} open={i === 0}>
             <summary>{g.ages}</summary>
             <p>{g.items}</p>
           </details>
+        ))}
+      </div>
+      <div className="xm-ideas--d">
+        {GIFT_IDEAS.map((g) => (
+          <div key={g.ages}>
+            <b>{g.ages}</b>
+            <p>{g.items}</p>
+          </div>
         ))}
       </div>
     </section>
