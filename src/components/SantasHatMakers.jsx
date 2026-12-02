@@ -93,11 +93,21 @@ function Lights() {
 
 // ---- what the ticket includes ------------------------------------------------------------------
 const INCLUDED = [
-  { icon: "🤠", title: "A hat to keep", text: "Every child picks a hat and takes it home." },
-  { icon: "🎀", title: "All the decor", text: "Ribbons, charms, feathers and Christmas trims to dress it up." },
-  { icon: "🎅", title: "Character visit", text: "Meet the Christmas characters and take photos together." },
-  { icon: "🧝", title: "Elf makeover", text: "A little sparkle to turn every child into one of Santa's helpers." },
+  { icon: "🤠", title: "A kids' hat to customize", text: "Every child picks a hat, dresses it up with ribbons, charms and Christmas trims, and takes it home." },
+  { icon: "🧝", title: "Meet the elves", text: "A meet and greet with Santa's elves. They are here from 2 to 4 PM only." },
+  { icon: "✨", title: "Elf makeover", text: "A little sparkle to turn every child into one of Santa's helpers." },
   { icon: "🍪", title: "Christmas treats", text: "Festive sweets while the hats come together." },
+  { icon: "☕", title: "Hot cocoa", text: "A warm cup for every little hat maker." },
+];
+
+// The raffle for the toy drive: what each business put in, in Deborah's words.
+const PRIZES = [
+  { who: "Tippin Cowgirl", what: "$150 gift card" },
+  { who: "House of Beauty", what: "$150 gift card" },
+  { who: "Magenta Room", what: "$100 gift card or two Christmas centerpieces" },
+  { who: "Tailored Creations", what: "Medium Christmas charcuterie board" },
+  { who: "Sun City Brew", what: "Four drink vouchers" },
+  { who: "Beauty by Grace", what: "Hair care basket and a haircut" },
 ];
 
 /** The tiles pop in one after another the first time they scroll into view. */
@@ -148,17 +158,23 @@ const CONTENT = {
   ),
   facts: [
     { b: EVENT.dateLabel, span: EVENT.timeLabel },
-    { b: "Tippin' Cowgirl", span: "The Shoppes at Solana" },
+    { b: "Elves 2 to 4 PM", span: "Come early to meet them" },
   ],
   // the flyer's Christmas tree, out of focus, so the title reads on top
   media: { poster: "/events/santas-little-hat-makers/hero.jpg" },
-  heroCta: "Save a spot",
-  marquee: "✦ Hat decorating ✦ Elf makeovers ✦ Character photos ✦ Christmas treats ✦ Santa's Little Hat Makers",
+  heroCta: "Reserve your spot",
+  marquee: "✦ Hat decorating ✦ Meet the elves ✦ Elf makeovers ✦ Hot cocoa ✦ Christmas treats ✦ Toy drive ✦ Santa's Little Hat Makers",
   intro: (
     <>
       <p>
         Santa's workshop is going western this year! Bring your little ones to the hat bar for an afternoon of <b>Christmas hat decorating</b>,
-        festive treats and photos with the characters 🎄🤠
+        festive treats, hot cocoa and a visit from Santa's elves 🎄🤠
+      </p>
+      <p className="byb-special">
+        <b>The event runs 2 to 6 PM. The elves are here from 2 to 4 PM only</b>, so come early to meet them.
+      </p>
+      <p>
+        📍 <b>{EVENT.venue}</b>, The Shoppes at Solana, El Paso.
       </p>
       <h2 className="xm-h2">What's included</h2>
       <Included />
@@ -175,7 +191,8 @@ const CONTENT = {
     body: (
       <>
         <p>
-          <b>{PRICE} per child</b>, everything included: the hat, the decorations, the elf makeover, the character visit and the treats.
+          <b>{PRICE} per child</b>, everything included: a kids' hat to customize, Christmas treats, hot cocoa, a meet and greet with the elves
+          and an elf makeover.
         </p>
         <p className="byb-special">
           <b>Spots are limited.</b> Your ticket saves your child's place at the workshop.
@@ -189,23 +206,34 @@ const CONTENT = {
         <span aria-hidden>🎁</span> Toy drive
       </h2>
       <p>
-        We're collecting toys for the kids spending the holidays at the children's hospital. Bring a new, unwrapped toy to the event and our
-        Christmas characters will deliver it for you.
+        We're collecting toys for <b>El Paso Children's Hospital</b>. Bring a new, unwrapped toy. Anyone can stop by to donate, even without a
+        ticket to the event.
       </p>
+      <p className="xm-raffle">
+        <b>Each toy donated gets one raffle entry</b> for the full holiday prize bundle:
+      </p>
+      <ul className="xm-prizes">
+        {PRIZES.map((x) => (
+          <li key={x.who}>
+            <b>{x.who}</b>
+            <span>{x.what}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   ),
   form: {
-    heading: "Save a spot",
+    heading: "Reserve your spot",
     guestLabel: "Your little hat maker's name",
     guestPlaceholder: "Child's name (or names)",
     quantityLabel: "Children",
     totalLabel: "Total",
     defaultQuantity: 1,
     quantityHint: () => "One ticket per child.",
-    payLabel: (total) => `Pay ${total} and save our spot`,
+    payLabel: (total) => `Pay ${total} and reserve our spot`,
   },
   calendarDetails:
-    "Santa's Little Hat Makers at Tippin' Cowgirl. Bring your ticket number. Each ticket covers one child: hat, decorations, elf makeover, character photos and treats.",
+    "Santa's Little Hat Makers at Tippin' Cowgirl. Bring your ticket number. The elves are there from 2 to 4 PM only. Each ticket covers one child: a hat to customize, treats, hot cocoa, a meet and greet with the elves and an elf makeover. Toy drive: bring a new, unwrapped toy for El Paso Children's Hospital.",
 };
 
 export default function SantasHatMakers({ path }) {

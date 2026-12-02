@@ -75,8 +75,9 @@ export const TICKETED_EVENTS = {
     revenueNote: "deposits, $65 more each at the event",
   },
   // Santa's Little Hat Makers: the kids' Christmas afternoon at the hat bar.
-  // One $75 ticket per child, paid in full online; it covers the hat, the
-  // decorations, the character visit, the elf makeover and the treats.
+  // One $75 ticket per child, paid in full online; it covers a kids' hat to
+  // customize, treats, hot cocoa, the meet and greet with the elves and the
+  // elf makeover. The event runs 2 to 6 PM; the elves are there 2 to 4 only.
   "santas-little-hat-makers-2026": {
     id: "santas-little-hat-makers-2026",
     path: "/hatmakers",
@@ -95,7 +96,7 @@ export const TICKETED_EVENTS = {
     maxPerOrder: 4,
     folioPrefix: "ELF",
     stripeName: "Santa's Little Hat Makers ticket, Dec 6 at Tippin' Cowgirl (one child)",
-    ticketNote: "Each ticket covers one child: a hat to decorate, an elf makeover, character photos and Christmas treats.",
+    ticketNote: "Each ticket covers one child: a hat to customize, Christmas treats, hot cocoa, a meet and greet with the elves and an elf makeover. The elves are there from 2 to 4 PM only, so come early.",
     revenueNote: "paid in full, nothing to collect at the door",
   },
 };

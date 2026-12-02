@@ -136,9 +136,9 @@ export const UPCOMING_EVENTS = [
     place: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana",
     mapsQuery: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana, El Paso, TX",
     note: "$75 per child, hat included. Spots are limited",
-    cta: { href: "/hatmakers", label: "Get tickets" },
+    cta: { href: "/hatmakers", label: "Reserve your spot" },
     blurb:
-      "Kids' Christmas hat decorating, festive treats and character photos. Every little hat maker goes home with a hat they decorated themselves.",
+      "Kids' Christmas hat decorating with treats, hot cocoa, an elf makeover and a meet and greet with Santa's elves (the elves are here 2 to 4 PM). Bring a toy for El Paso Children's Hospital and get a raffle entry.",
   },
 ];
 
