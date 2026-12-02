@@ -270,3 +270,32 @@ test("Brims & Blowouts: the email and the notice talk about the deposit and the 
   const boo = buildTicketNotice({ ...row, event_id: EVENT.id, folio: "BOO-001" });
   assert.doesNotMatch(boo.text, /To collect/, "Bring Your Boo has nothing to collect");
 });
+
+// ---- Santa's Little Hat Makers: the kids' Christmas afternoon ---------------------------------
+test("Santa's Little Hat Makers is what Deborah asked for", () => {
+  const elf = getTicketedEvent("santas-little-hat-makers-2026");
+  assert.equal(elf.path, "/hatmakers");
+  assert.equal(elf.priceCents, 7500, "$75 per ticket, paid in full online");
+  assert.equal(elf.balanceCents, undefined, "nothing to collect at the door");
+  assert.equal(new Date(elf.startsAt).toISOString(), "2026-12-06T21:00:00.000Z", "Dec 6, 2 PM in El Paso (MST)");
+  assert.equal(new Date(elf.endsAt).toISOString(), "2026-12-07T01:00:00.000Z", "6 PM");
+  assert.equal(elf.folioPrefix, "ELF");
+  assert.equal(salesOpen(elf, Date.parse("2026-12-05T12:00:00-07:00")), true);
+  assert.equal(salesOpen(elf, Date.parse("2026-12-06T14:00:00-07:00")), false, "sales close when it starts");
+  assert.ok(!/[–—]/.test(JSON.stringify(elf)), "no long dashes");
+  const prefixes = Object.values(TICKETED_EVENTS).map((e) => e.folioPrefix);
+  const paths = Object.values(TICKETED_EVENTS).map((e) => e.path);
+  assert.equal(new Set(prefixes).size, prefixes.length, "every event has its own folio prefix");
+  assert.equal(new Set(paths).size, paths.length, "every event has its own page");
+});
+
+test("Santa's Little Hat Makers: the email and the notice", () => {
+  const row = { event_id: "santas-little-hat-makers-2026", folio: "ELF-001", name: "Ana Ruiz", guest_name: "Mia and Leo", quantity: 2, email: "ana@example.com", phone: "915", amount_cents: 15000, stripe_session_id: "cs_test_abcdefghijkl" };
+  const mail = buildTicketEmail(row, { baseUrl: "https://tippincowgirl.com" });
+  assert.equal(mail.subject, "Your ticket ELF-001: Santa's Little Hat Makers, Sunday, December 6");
+  assert.match(mail.text, /Each ticket covers one child/);
+  assert.match(mail.text, /https:\/\/tippincowgirl\.com\/hatmakers\/ticket\?session_id=/);
+  const notice = buildTicketNotice(row, { remaining: 23 });
+  assert.doesNotMatch(notice.text, /To collect/);
+  assert.match(notice.text, /Guest: Mia and Leo/);
+});

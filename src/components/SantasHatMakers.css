@@ -1,0 +1,267 @@
+/* /hatmakers: the Christmas dress over the shared event page (BringYourBoo.css).
+   Same Alfa Slab sticker and cream cards, on pine green instead of brown,
+   with Santa red where the other events use coral. Loaded only with this
+   page's chunk. All motion is CSS and stops for prefers-reduced-motion. */
+
+.byb--xmas {
+  --xm-pine: #0d2318;
+  --xm-pine-2: #14382a;
+  --xm-red: #c8362c;
+  --xm-red-deep: #a8271f;
+  --xm-gold: #f2c14e;
+  position: relative;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(242, 193, 78, 0.2) 0%, rgba(242, 193, 78, 0) 70%),
+    radial-gradient(90% 40% at 50% 100%, rgba(200, 54, 44, 0.24) 0%, rgba(200, 54, 44, 0) 70%),
+    var(--xm-pine);
+  overflow-x: clip;
+}
+.byb--xmas .byb-wrap,
+.byb--xmas .byb-marquee {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- the stage: pine shade over the blurred tree ---- */
+.byb--xmas .byb-stage-media {
+  background: var(--xm-pine);
+}
+.byb--xmas .byb-stage-media img {
+  animation: xm-glow 7s ease-in-out infinite;
+}
+.byb--xmas .byb-stage-shade {
+  background:
+    linear-gradient(180deg, rgba(13, 35, 24, 0.55) 0%, rgba(13, 35, 24, 0) 24%),
+    linear-gradient(0deg, var(--xm-pine) 4%, rgba(13, 35, 24, 0.86) 32%, rgba(13, 35, 24, 0.3) 60%, rgba(13, 35, 24, 0) 78%),
+    radial-gradient(90% 50% at 50% 100%, rgba(200, 54, 44, 0.3), rgba(200, 54, 44, 0) 70%);
+}
+.byb--xmas .byb-stage .byb-facts li {
+  background: rgba(13, 35, 24, 0.6);
+}
+.byb--xmas .byb-kicker,
+.byb--xmas .byb-sub {
+  color: var(--xm-gold);
+}
+.byb--xmas .byb-title {
+  font-size: clamp(34px, 10vw, 50px);
+}
+.byb--xmas .byb-title span,
+.byb--xmas .byb-stage .byb-title span {
+  color: var(--xm-red);
+  font-size: 1.04em;
+  white-space: nowrap;
+}
+.byb--xmas .byb-title--small {
+  font-size: 28px;
+}
+
+/* ---- red where the other events are coral ---- */
+.byb--xmas .byb-btn:not(.byb-btn--ghost),
+.byb--xmas .byb-badge:not(.byb-badge--out) {
+  background: var(--xm-red);
+}
+.byb--xmas .byb-card h2,
+.byb--xmas .byb-folio {
+  color: var(--xm-red-deep);
+}
+.byb--xmas .byb-special {
+  background: #e3f0e4;
+}
+.byb--xmas .byb-ticket-cut::before,
+.byb--xmas .byb-ticket-cut::after {
+  background: var(--xm-pine);
+}
+
+/* the ticker becomes a candy cane ribbon */
+.byb--xmas .byb-marquee {
+  background: repeating-linear-gradient(-45deg, var(--xm-red) 0 18px, #d8483d 18px 36px);
+  color: #fff8ec;
+}
+
+/* ---- the string of lights ---- */
+.xm-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 74px;
+  z-index: 1;
+  pointer-events: none;
+}
+.xm-lights svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.xm-bulb {
+  position: absolute;
+  width: 11px;
+  height: 17px;
+  margin: 2px 0 0 -5.5px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: currentColor;
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: xm-twinkle 1.8s ease-in-out infinite;
+}
+.xm-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #0a1a12;
+}
+@keyframes xm-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes xm-glow {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(1.12) saturate(1.15);
+  }
+}
+/* the logo sits below the wire, not on it */
+.byb--xmas .byb-stage .byb-logo {
+  top: 62px;
+}
+
+/* ---- the snow ---- */
+.xm-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xm-flake {
+  position: absolute;
+  top: -24px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 6px rgba(255, 250, 240, 0.7);
+  animation: xm-fall linear infinite;
+  will-change: transform;
+}
+.xm-flake--star {
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  color: var(--xm-gold);
+  font-size: calc(var(--size) * 1.7);
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(242, 193, 78, 0.8);
+}
+@keyframes xm-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--drift), calc(100vh + 48px), 0) rotate(220deg);
+  }
+}
+
+/* ---- what's included ---- */
+.xm-h2 {
+  margin-top: 16px !important;
+}
+.xm-included {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.xm-included li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #fffaf0;
+  border: 1.5px solid rgba(43, 26, 16, 0.25);
+  border-radius: 12px;
+  padding: 11px 11px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+.xm-included li:first-child {
+  grid-column: 1 / -1;
+  background: #fbe9e6;
+}
+.xm-included.is-in li {
+  animation: xm-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
+  animation-delay: calc(var(--i) * 0.11s);
+}
+.xm-included b {
+  font-size: 14.5px;
+}
+.xm-included-icon {
+  font-size: 26px;
+  line-height: 1;
+  display: inline-block;
+  width: max-content;
+  animation: xm-bob 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.35s);
+}
+@keyframes xm-pop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xm-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+/* ---- toy drive ---- */
+.byb--xmas .xm-toys {
+  background: #e3f0e4;
+}
+.byb--xmas .xm-toys h2 {
+  color: #1f5a3c;
+}
+.xm-toys h2 span {
+  display: inline-block;
+  animation: xm-bob 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-snow {
+    display: none;
+  }
+  .xm-bulb,
+  .xm-included-icon,
+  .xm-toys h2 span,
+  .byb--xmas .byb-stage-media img {
+    animation: none;
+  }
+  .xm-included li,
+  .xm-included.is-in li {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

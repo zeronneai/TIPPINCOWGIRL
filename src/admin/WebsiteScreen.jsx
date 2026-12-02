@@ -17,6 +17,7 @@ const PAGE_NAMES = {
   "/events": "Events",
   "/bringyourboo": "Bring Your Boo",
   "/brimsandblowouts": "Brims & Blowouts",
+  "/hatmakers": "Santa's Little Hat Makers",
   "/order-confirmed": "Order confirmed",
   "/checkout-cancelled": "Checkout cancelled",
   "/giveaway": "Giveaway",

@@ -38,6 +38,15 @@
       ]
     },
     {
+      "source": "/hatmakers/ticket",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/brimsandblowouts/ticket",
       "headers": [
         {
@@ -84,6 +93,16 @@
     {
       "source": "/blowouts",
       "destination": "/brimsandblowouts",
+      "permanent": false
+    },
+    {
+      "source": "/santa",
+      "destination": "/hatmakers",
+      "permanent": false
+    },
+    {
+      "source": "/kids",
+      "destination": "/hatmakers",
       "permanent": false
     }
   ],

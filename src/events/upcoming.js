@@ -128,6 +128,18 @@ export const UPCOMING_EVENTS = [
     blurb:
       "We're bringing the hat bar to the Upper Valley! Pick your hat, customize your look and enjoy live country music by the West Texas Country Band.",
   },
+  {
+    id: "santas-little-hat-makers",
+    kicker: "Santa's workshop is going western",
+    title: "Santa's Little Hat Makers",
+    sessions: [{ date: "2026-12-06", day: "Sunday, December 6", time: "2 PM TO 6 PM", start: "14:00", end: "18:00" }],
+    place: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana",
+    mapsQuery: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana, El Paso, TX",
+    note: "$75 per child, hat included. Spots are limited",
+    cta: { href: "/hatmakers", label: "Get tickets" },
+    blurb:
+      "Kids' Christmas hat decorating, festive treats and character photos. Every little hat maker goes home with a hat they decorated themselves.",
+  },
 ];
 
 /** Today's date (YYYY-MM-DD) where the events happen, not where the visitor is. */

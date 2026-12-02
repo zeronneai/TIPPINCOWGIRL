@@ -2,7 +2,8 @@
 // The shared ticketed event page: the stage (video or photo), the flyer, the
 // ticket form that goes to Stripe, and /<event>/ticket?session_id=... where
 // Stripe returns the buyer. Each event page (BringYourBoo.jsx,
-// BrimsAndBlowouts.jsx) only passes its words and pictures.
+// BrimsAndBlowouts.jsx, SantasHatMakers.jsx) only passes its words and
+// pictures.
 //
 // The event facts come from src/events/ticketed.js; the seats left from
 // GET /api/tickets; the purchase starts with POST /api/tickets, which holds
@@ -46,7 +47,10 @@ function calendarLink(event, details) {
  *   media {video?, webm?, poster}, intro (node), flyer {src, alt, width,
  *   height}, deal {heading, body (node)}, form {guestLabel, guestPlaceholder,
  *   defaultQuantity, totalLabel, payLabel(total)}, calendarDetails,
- *   ticketNote (node, under the ticket), pageClass (optional modifier)
+ *   ticketNote (node, under the ticket), pageClass (optional modifier),
+ *   decor (optional node drawn over the whole page, e.g. falling snow),
+ *   stageDecor (optional node inside the stage), extra (optional node, more
+ *   cards between the deal and the form), heroCta (optional button label)
  */
 export default function TicketedEvent({ event, content, path }) {
   return path.endsWith("/ticket") ? <TicketView event={event} content={content} /> : <EventPage event={event} content={content} />;
@@ -106,9 +110,11 @@ function EventPage({ event, content: c }) {
 
   return (
     <div className={`byb-page byb-page--stage${c.pageClass ? ` ${c.pageClass}` : ""}`}>
+      {c.decor}
       <header className="byb-stage">
         <StageMedia media={c.media} />
         <div className="byb-stage-shade" aria-hidden />
+        {c.stageDecor}
         <a href="/" className="byb-logo byb-stage-logo" aria-label="Tippin' Cowgirl home">
           <img src={logo} alt="" width="54" height="54" />
         </a>
@@ -125,7 +131,7 @@ function EventPage({ event, content: c }) {
             ))}
           </ul>
           <a href="#tickets" className="byb-btn byb-btn--hero" onClick={scrollToTickets}>
-            Get my tickets
+            {c.heroCta || "Get my tickets"}
           </a>
         </div>
       </header>
@@ -154,6 +160,8 @@ function EventPage({ event, content: c }) {
           <h2 id="byb-deal-h">{c.deal.heading}</h2>
           {c.deal.body}
         </section>
+
+        {c.extra}
 
         <section className="byb-card byb-buy" id="tickets" aria-labelledby="byb-buy-h">
           <div className="byb-buy-head">
@@ -382,6 +390,7 @@ function TicketView({ event, content: c }) {
   const t = state.ticket;
   return (
     <div className={`byb-page${c.pageClass ? ` ${c.pageClass}` : ""}`}>
+      {c.decor}
       <div className="byb-wrap">
         <header className="byb-hero byb-hero--small">
           <a href="/" className="byb-logo" aria-label="Tippin' Cowgirl home">

@@ -17,8 +17,9 @@
 //      ticket, paid or not, in the staff portal under Tickets.
 //
 // To run another event: add an entry to TICKETED_EVENTS with a new id and
-// folioPrefix, and a page (see src/components/BringYourBoo.jsx and
-// BrimsAndBlowouts.jsx, both built on TicketedEvent.jsx). The portal's
+// folioPrefix, and a page (see src/components/BringYourBoo.jsx,
+// BrimsAndBlowouts.jsx and SantasHatMakers.jsx, all built on
+// TicketedEvent.jsx). The portal's
 // Tickets screen lists every event here on its own.
 // ---------------------------------------------------------------------------
 
@@ -72,6 +73,30 @@ export const TICKETED_EVENTS = {
     stripeName: "Brims & Blowouts deposit, Nov 14 (blowout + hat combo)",
     ticketNote: "Your $70 deposit holds your spot. The remaining $65 per guest is paid at the event.",
     revenueNote: "deposits, $65 more each at the event",
+  },
+  // Santa's Little Hat Makers: the kids' Christmas afternoon at the hat bar.
+  // One $75 ticket per child, paid in full online; it covers the hat, the
+  // decorations, the character visit, the elf makeover and the treats.
+  "santas-little-hat-makers-2026": {
+    id: "santas-little-hat-makers-2026",
+    path: "/hatmakers",
+    title: "Santa's Little Hat Makers",
+    subtitle: "Santa's workshop is going western",
+    // Sunday, December 6, 2026, 2 to 6 PM, El Paso (Mountain Standard Time, UTC-7)
+    startsAt: "2026-12-06T14:00:00-07:00",
+    endsAt: "2026-12-06T18:00:00-07:00",
+    dateLabel: "Sunday, December 6",
+    timeLabel: "2 to 6 PM",
+    venue: "Tippin' Cowgirl Hat Bar",
+    address: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
+    // TODO: the real number of kids Deborah can host (25 until she confirms)
+    capacity: 25,
+    priceCents: 7500,
+    maxPerOrder: 4,
+    folioPrefix: "ELF",
+    stripeName: "Santa's Little Hat Makers ticket, Dec 6 at Tippin' Cowgirl (one child)",
+    ticketNote: "Each ticket covers one child: a hat to decorate, an elf makeover, character photos and Christmas treats.",
+    revenueNote: "paid in full, nothing to collect at the door",
   },
 };
 
