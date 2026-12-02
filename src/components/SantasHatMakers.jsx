@@ -197,7 +197,7 @@ const CONTENT = {
     <>
       <p>
         Santa's workshop is going western this year! Bring your little ones to the hat bar for an afternoon of <b>Christmas hat decorating</b>,
-        festive treats, hot cocoa and a visit from Santa's elves 🎄🤠
+        festive treats, hot cocoa and a visit from Santa's elves. <b>Santa and Mrs. Claus will be there too!</b> 🎄🤠
       </p>
       <p className="byb-special">
         <b>The event runs 2 to 6 PM. The elves are here from 2 to 4 PM only</b>, so come early to meet them.

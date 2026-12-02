@@ -138,7 +138,7 @@ export const UPCOMING_EVENTS = [
     note: "$75 per child, hat included. Grown-ups come along free. Spots are limited",
     cta: { href: "/hatmakers", label: "Reserve your spot" },
     blurb:
-      "Kids' Christmas hat decorating with treats, hot cocoa, an elf makeover and a meet and greet with Santa's elves (the elves are here 2 to 4 PM). Drop off a toy at the hat bar for El Paso Children's Hospital and get a raffle entry.",
+      "Kids' Christmas hat decorating with treats, hot cocoa, an elf makeover and a meet and greet with Santa's elves (the elves are here 2 to 4 PM). Santa and Mrs. Claus will be there too. Drop off a toy at the hat bar for El Paso Children's Hospital and get a raffle entry.",
   },
 ];
 
