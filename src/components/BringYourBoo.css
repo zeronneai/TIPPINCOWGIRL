@@ -26,8 +26,7 @@
 .byb-logo img {
   display: block;
   margin: 0 auto;
-  border-radius: 50%;
-  border: 2px solid var(--cream);
+  height: auto;
 }
 .byb-kicker {
   margin: 14px 0 6px;
@@ -458,7 +457,7 @@
   transform: translateX(-50%);
 }
 .byb-stage .byb-logo img {
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
 }
 .byb-stage .byb-title {
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);

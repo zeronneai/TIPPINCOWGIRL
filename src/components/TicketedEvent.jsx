@@ -13,7 +13,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { TICKET_LIMITS, cleanTicketRequest, money, salesOpen } from "../events/ticketed.js";
-import logo from "/logo.png";
+// the rider on its own, no badge behind it
+import logo from "/logo-rider.png";
 import "./BringYourBoo.css";
 
 export const IG = "https://www.instagram.com/_tippincowgirl/";
@@ -116,7 +117,7 @@ function EventPage({ event, content: c }) {
         <div className="byb-stage-shade" aria-hidden />
         {c.stageDecor}
         <a href="/" className="byb-logo byb-stage-logo" aria-label="Tippin' Cowgirl home">
-          <img src={logo} alt="" width="54" height="54" />
+          <img src={logo} alt="" width="97" height="54" />
         </a>
         <div className="byb-stage-in">
           <p className="byb-kicker">{c.kicker}</p>
@@ -394,7 +395,7 @@ function TicketView({ event, content: c }) {
       <div className="byb-wrap">
         <header className="byb-hero byb-hero--small">
           <a href="/" className="byb-logo" aria-label="Tippin' Cowgirl home">
-            <img src={logo} alt="" width="48" height="48" />
+            <img src={logo} alt="" width="87" height="48" />
           </a>
           <h1 className="byb-title byb-title--small">{c.title}</h1>
         </header>
