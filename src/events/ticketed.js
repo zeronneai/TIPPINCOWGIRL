@@ -90,13 +90,13 @@ export const TICKETED_EVENTS = {
     timeLabel: "2 to 6 PM",
     venue: "Tippin' Cowgirl Hat Bar",
     address: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
-    // TODO: the real number of kids Deborah can host (25 until she confirms)
+    // 25 kids: Deborah confirmed it on Dec 2 ("a good amount for now")
     capacity: 25,
     priceCents: 7500,
     maxPerOrder: 4,
     folioPrefix: "ELF",
     stripeName: "Santa's Little Hat Makers ticket, Dec 6 at Tippin' Cowgirl (one child)",
-    ticketNote: "Each ticket covers one child: a hat to customize, Christmas treats, hot cocoa, a meet and greet with the elves and an elf makeover. The elves are there from 2 to 4 PM only, so come early.",
+    ticketNote: "Each ticket covers one child: a hat to customize, Christmas treats, hot cocoa, a meet and greet with the elves and an elf makeover. The elves are there from 2 to 4 PM only, so come early. Grown-ups come along free.",
     revenueNote: "paid in full, nothing to collect at the door",
   },
 };

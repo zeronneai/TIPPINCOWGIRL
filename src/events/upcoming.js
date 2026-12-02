@@ -135,7 +135,7 @@ export const UPCOMING_EVENTS = [
     sessions: [{ date: "2026-12-06", day: "Sunday, December 6", time: "2 PM TO 6 PM", start: "14:00", end: "18:00" }],
     place: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana",
     mapsQuery: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana, El Paso, TX",
-    note: "$75 per child, hat included. Spots are limited",
+    note: "$75 per child, hat included. Grown-ups come along free. Spots are limited",
     cta: { href: "/hatmakers", label: "Reserve your spot" },
     blurb:
       "Kids' Christmas hat decorating with treats, hot cocoa, an elf makeover and a meet and greet with Santa's elves (the elves are here 2 to 4 PM). Bring a toy for El Paso Children's Hospital and get a raffle entry.",

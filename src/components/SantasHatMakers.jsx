@@ -194,6 +194,9 @@ const CONTENT = {
           <b>{PRICE} per child</b>, everything included: a kids' hat to customize, Christmas treats, hot cocoa, a meet and greet with the elves
           and an elf makeover.
         </p>
+        <p>
+          <b>Grown-ups come along free.</b> Only the kids need a ticket.
+        </p>
         <p className="byb-special">
           <b>Spots are limited.</b> Your ticket saves your child's place at the workshop.
         </p>
@@ -229,7 +232,7 @@ const CONTENT = {
     quantityLabel: "Children",
     totalLabel: "Total",
     defaultQuantity: 1,
-    quantityHint: () => "One ticket per child.",
+    quantityHint: () => "One ticket per child. Grown-ups come along free.",
     payLabel: (total) => `Pay ${total} and reserve our spot`,
   },
   calendarDetails:
