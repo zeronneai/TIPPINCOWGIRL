@@ -1,17 +1,18 @@
-/* /pilates: Merry Little Pilates, the red dress over the shared event page
+/* /pilates: Merry Little Pilates, the wine dress over the shared event page
    (BringYourBoo.css). Same Alfa Slab sticker and cream cards, on deep wine
-   red instead of brown, with holiday red where the other events use coral.
-   Red tones only, as House of Beauty asked. Loaded only with this chunk. */
+   instead of brown, with the invitation's burgundy where the other events use
+   coral. Red tones only, as House of Beauty asked. Loaded only with this
+   chunk. The letter intro (EnvelopeIntro) is at the bottom. */
 
 .byb--mlp {
   --mlp-wine: #2a0509;
   --mlp-wine-2: #4a0a12;
-  --mlp-red: #c8263a;
-  --mlp-red-deep: #a01b2e;
+  --mlp-red: #9a2433;
+  --mlp-red-deep: #7c1a27;
   --mlp-blush: #f6c9cf;
   --coral-deep: var(--mlp-red-deep);
   background:
-    radial-gradient(120% 55% at 50% 0%, rgba(200, 38, 58, 0.34) 0%, rgba(200, 38, 58, 0) 70%),
+    radial-gradient(120% 55% at 50% 0%, rgba(154, 36, 51, 0.34) 0%, rgba(154, 36, 51, 0) 70%),
     radial-gradient(90% 40% at 50% 100%, rgba(160, 27, 46, 0.3) 0%, rgba(160, 27, 46, 0) 70%),
     var(--mlp-wine);
 }
@@ -24,7 +25,7 @@
   background:
     linear-gradient(180deg, rgba(42, 5, 9, 0.5) 0%, rgba(42, 5, 9, 0) 22%),
     linear-gradient(0deg, var(--mlp-wine) 4%, rgba(42, 5, 9, 0.86) 30%, rgba(42, 5, 9, 0.3) 58%, rgba(42, 5, 9, 0) 75%),
-    radial-gradient(90% 50% at 50% 100%, rgba(200, 38, 58, 0.3), rgba(200, 38, 58, 0) 70%);
+    radial-gradient(90% 50% at 50% 100%, rgba(154, 36, 51, 0.3), rgba(154, 36, 51, 0) 70%);
 }
 .byb--mlp .byb-kicker {
   color: var(--mlp-blush);
@@ -46,10 +47,10 @@
 @keyframes mlp-pulse {
   0%,
   100% {
-    box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(200, 38, 58, 0.55);
+    box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(154, 36, 51, 0.55);
   }
   50% {
-    box-shadow: 0 4px 0 var(--ink), 0 0 0 10px rgba(200, 38, 58, 0);
+    box-shadow: 0 4px 0 var(--ink), 0 0 0 10px rgba(154, 36, 51, 0);
   }
 }
 .byb--mlp .byb-btn--hero {
@@ -105,4 +106,147 @@
   .byb--mlp .byb-btn--hero {
     animation: none;
   }
+}
+
+/* ---- the letter: the invitation arrives when the page opens ---- */
+.mlp-letter {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #1a0306;
+  overflow: hidden;
+  animation: mlp-in 0.5s ease both;
+  touch-action: pan-y;
+}
+@keyframes mlp-in {
+  from {
+    opacity: 0;
+  }
+}
+/* the same picture, blurred, fills whatever the screen has left over */
+.mlp-letter-bg {
+  position: absolute;
+  inset: -60px;
+  background: var(--bg) center / cover no-repeat;
+  filter: blur(34px) brightness(0.45) saturate(1.1);
+  transition: background-image 0.6s ease;
+}
+.mlp-letter-stage {
+  position: relative;
+  width: min(92vw, calc((100svh - 150px) * 0.8));
+  aspect-ratio: 1296 / 1616;
+  perspective: 1200px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mlp-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  /* the next card waits below, as if it were still inside the envelope */
+  transform: translateY(18%) scale(0.94);
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.55s ease;
+  pointer-events: none;
+}
+.mlp-slide.is-on {
+  opacity: 1;
+  transform: none;
+}
+.mlp-slide.is-past {
+  opacity: 0;
+  transform: translateY(-14%) scale(0.92) rotateX(10deg);
+}
+/* the envelope itself drops away while the invitation rises out of it */
+.mlp-letter--s1 .mlp-slide:first-child {
+  transform: translateY(42%) scale(0.9) rotate(-3deg);
+}
+/* a small float on the closed envelope so it begs to be opened */
+.mlp-letter--s0 .mlp-slide.is-on {
+  animation: mlp-float 3.2s ease-in-out 0.6s infinite;
+}
+@keyframes mlp-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-0.6deg);
+  }
+}
+
+.mlp-letter-ui {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.mlp-dots {
+  display: flex;
+  gap: 7px;
+}
+.mlp-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(246, 201, 207, 0.35);
+  transition: all 0.3s ease;
+}
+.mlp-dots span.is-on {
+  width: 22px;
+  border-radius: 4px;
+  background: #f6e9dc;
+}
+.mlp-letter-cta {
+  border: 2px solid #f6e9dc;
+  border-radius: 999px;
+  background: #7c1a27;
+  color: #fff7ef;
+  font: 800 15px "Satoshi", sans-serif;
+  padding: 12px 28px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.mlp-letter-cta--soft {
+  background: transparent;
+}
+.mlp-letter-skip {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: 14px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f6e9dc;
+  font: 700 13px "Satoshi", sans-serif;
+  letter-spacing: 0.06em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mlp-letter,
+  .mlp-slide,
+  .mlp-letter--s0 .mlp-slide.is-on {
+    animation: none;
+    transition: opacity 0.2s ease;
+    transform: none !important;
+  }
+}
+.mlp-letter button:focus-visible {
+  outline: 2px solid #f6e9dc;
+  outline-offset: 2px;
 }
