@@ -29,13 +29,21 @@ function usePageMeta(title) {
   }, [title]);
 }
 
+const allDay = (iso) => {
+  const day = iso.slice(0, 10);
+  const next = new Date(`${day}T12:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return `${day.replace(/-/g, "")}/${next.toISOString().slice(0, 10).replace(/-/g, "")}`;
+};
+
 /** Google Calendar link for the event (no account needed to open it). */
 function calendarLink(event, details) {
   const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const p = new URLSearchParams({
     action: "TEMPLATE",
     text: `${event.title}: ${event.subtitle}`,
-    dates: `${fmt(event.startsAt)}/${fmt(event.endsAt)}`,
+    // hora sin anunciar: evento de todo el día (la fecha final de Google es exclusiva)
+    dates: event.timeTbd ? allDay(event.startsAt) : `${fmt(event.startsAt)}/${fmt(event.endsAt)}`,
     location: [event.venue, event.address].filter(Boolean).join(", "),
     details,
   });

@@ -299,3 +299,19 @@ test("Santa's Little Hat Makers: the email and the notice", () => {
   assert.doesNotMatch(notice.text, /To collect/);
   assert.match(notice.text, /Guest: Mia and Leo/);
 });
+
+// ---- Merry Little Pilates: Tippin' x House of Beauty ------------------------------------------
+test("Merry Little Pilates is what Deborah asked for", () => {
+  const mlp = getTicketedEvent("merry-little-pilates-2026");
+  assert.equal(mlp.path, "/pilates");
+  assert.equal(mlp.priceCents, 8500, "$85 per person, paid in full online");
+  assert.equal(mlp.balanceCents, undefined, "nothing to collect at the door");
+  assert.equal(mlp.folioPrefix, "MLP");
+  assert.match(mlp.ticketNote, /hat.*charcuterie.*wellness shot.*Pilates.*line dancing/);
+  assert.equal(salesOpen(mlp, Date.parse("2026-12-18T12:00:00-07:00")), true);
+  assert.ok(!/[–—]/.test(JSON.stringify(mlp)), "no long dashes");
+  const row = { event_id: mlp.id, folio: "MLP-001", name: "Ana Ruiz", guest_name: null, quantity: 1, email: "ana@example.com", phone: "915", amount_cents: 8500, stripe_session_id: "cs_test_abcdefghijkl" };
+  const mail = buildTicketEmail(row, { baseUrl: "https://tippincowgirl.com" });
+  assert.match(mail.subject, /^Your ticket MLP-001: Merry Little Pilates, Saturday, December 19/);
+  assert.match(mail.text, /https:\/\/tippincowgirl\.com\/pilates\/ticket\?session_id=/);
+});

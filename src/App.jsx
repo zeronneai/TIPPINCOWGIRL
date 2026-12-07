@@ -1903,7 +1903,7 @@ const Giveaway = lazy(() => import("./components/Giveaway.jsx"));
 // traffic. It is noindex (vercel.json, robots.txt).
 const AdminApp = lazy(() => import("./admin/AdminApp.jsx"));
 
-// Ticketed events (/bringyourboo, /brimsandblowouts, /hatmakers and their /ticket pages
+// Ticketed events (/bringyourboo, /brimsandblowouts, /hatmakers, /pilates and their /ticket pages
 // after Stripe): standalone like the giveaway, each its own chunk. See
 // src/events/ticketed.js.
 const BringYourBoo = lazy(() => import("./components/BringYourBoo.jsx"));
@@ -1912,6 +1912,8 @@ const isBooPath = (p) => p === "/bringyourboo" || p === "/bringyourboo/ticket";
 const SantasHatMakers = lazy(() => import("./components/SantasHatMakers.jsx"));
 const isBnbPath = (p) => p === "/brimsandblowouts" || p === "/brimsandblowouts/ticket";
 const isHatMakersPath = (p) => p === "/hatmakers" || p === "/hatmakers/ticket";
+const MerryLittlePilates = lazy(() => import("./components/MerryLittlePilates.jsx"));
+const isPilatesPath = (p) => p === "/pilates" || p === "/pilates/ticket";
 const isAdminPath = (p) => p === "/admin" || p.startsWith("/admin/");
 
 export default function App() {
@@ -1952,6 +1954,10 @@ export default function App() {
       ) : isHatMakersPath(path) ? (
         <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0d2318" }} />}>
           <SantasHatMakers path={path} />
+        </Suspense>
+      ) : isPilatesPath(path) ? (
+        <Suspense fallback={<div style={{ minHeight: "100vh", background: "#2a0509" }} />}>
+          <MerryLittlePilates path={path} />
         </Suspense>
       ) : (
         <CartProvider>

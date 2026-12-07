@@ -1,0 +1,108 @@
+/* /pilates: Merry Little Pilates, the red dress over the shared event page
+   (BringYourBoo.css). Same Alfa Slab sticker and cream cards, on deep wine
+   red instead of brown, with holiday red where the other events use coral.
+   Red tones only, as House of Beauty asked. Loaded only with this chunk. */
+
+.byb--mlp {
+  --mlp-wine: #2a0509;
+  --mlp-wine-2: #4a0a12;
+  --mlp-red: #c8263a;
+  --mlp-red-deep: #a01b2e;
+  --mlp-blush: #f6c9cf;
+  --coral-deep: var(--mlp-red-deep);
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(200, 38, 58, 0.34) 0%, rgba(200, 38, 58, 0) 70%),
+    radial-gradient(90% 40% at 50% 100%, rgba(160, 27, 46, 0.3) 0%, rgba(160, 27, 46, 0) 70%),
+    var(--mlp-wine);
+}
+
+/* ---- stage ---- */
+.byb--mlp .byb-stage-media {
+  background: var(--mlp-wine);
+}
+.byb--mlp .byb-stage-shade {
+  background:
+    linear-gradient(180deg, rgba(42, 5, 9, 0.5) 0%, rgba(42, 5, 9, 0) 22%),
+    linear-gradient(0deg, var(--mlp-wine) 4%, rgba(42, 5, 9, 0.86) 30%, rgba(42, 5, 9, 0.3) 58%, rgba(42, 5, 9, 0) 75%),
+    radial-gradient(90% 50% at 50% 100%, rgba(200, 38, 58, 0.3), rgba(200, 38, 58, 0) 70%);
+}
+.byb--mlp .byb-kicker {
+  color: var(--mlp-blush);
+}
+.byb--mlp .byb-title {
+  font-size: clamp(40px, 11.5vw, 58px);
+}
+.byb--mlp .byb-title span,
+.byb--mlp .byb-stage .byb-title span {
+  font-size: 1.12em;
+  color: var(--mlp-red);
+}
+.byb--mlp .byb-stage .byb-title span {
+  text-shadow: 0 6px 0 #14020494;
+}
+.byb--mlp .byb-stage .byb-facts li {
+  background: rgba(42, 5, 9, 0.6);
+}
+@keyframes mlp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(200, 38, 58, 0.55);
+  }
+  50% {
+    box-shadow: 0 4px 0 var(--ink), 0 0 0 10px rgba(200, 38, 58, 0);
+  }
+}
+.byb--mlp .byb-btn--hero {
+  animation-name: mlp-pulse;
+}
+
+/* ---- ticker ---- */
+.byb--mlp .byb-marquee {
+  background: var(--mlp-red);
+  color: #fff6f0;
+}
+
+/* ---- cards ---- */
+.byb--mlp .byb-card::before {
+  border-color: rgba(160, 27, 46, 0.35);
+}
+.byb--mlp .byb-special {
+  background: #fbe0e3;
+}
+
+/* what the ticket includes: five tiles, the hat first */
+.mlp-included {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mlp-included li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff7f5;
+  border: 1.5px solid rgba(160, 27, 46, 0.28);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.mlp-included li span {
+  font-size: 18px;
+}
+.mlp-included li:first-child {
+  grid-column: 1 / -1;
+  justify-content: center;
+  background: var(--mlp-red);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .byb--mlp .byb-btn--hero {
+    animation: none;
+  }
+}

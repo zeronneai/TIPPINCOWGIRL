@@ -72,6 +72,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/pilates/ticket",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -108,6 +117,16 @@
     {
       "source": "/toydrive",
       "destination": "/hatmakers#toy-drive",
+      "permanent": false
+    },
+    {
+      "source": "/merrylittlepilates",
+      "destination": "/pilates",
+      "permanent": false
+    },
+    {
+      "source": "/merry-little-pilates",
+      "destination": "/pilates",
       "permanent": false
     }
   ],
