@@ -140,6 +140,19 @@ export const UPCOMING_EVENTS = [
     blurb:
       "Kids' Christmas hat decorating with treats, hot cocoa, an elf makeover and a meet and greet with Santa's elves (the elves are here 2 to 4 PM). Santa and Mrs. Claus will be there too. Drop off a toy at the hat bar for El Paso Children's Hospital and get a raffle entry.",
   },
+  {
+    id: "merry-little-pilates",
+    kicker: "A very merry wellness morning",
+    title: "Merry Little Pilates",
+    // Hora y precio pendientes de Deborah: agregar time/start/end y el precio en note cuando los confirme.
+    sessions: [{ date: "2026-12-19", day: "Saturday, December 19" }],
+    place: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana",
+    mapsQuery: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
+    partner: "House of Beauty",
+    note: "Ticket includes your hat. DM us to reserve your spot",
+    blurb:
+      "Pilates, line dancing and custom hats, all with a little Christmas magic. Your ticket includes a hat, a wellness shot, a Pilates class and a line dancing class. We're teaming up with House of Beauty for a holiday event you don't want to miss.",
+  },
 ];
 
 /** Today's date (YYYY-MM-DD) where the events happen, not where the visitor is. */
