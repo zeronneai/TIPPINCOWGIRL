@@ -641,3 +641,54 @@
   font-size: 1.08em;
   color: #c9694c;
 }
+
+/* ---- class times, for events in several sessions ---- */
+.byb-sessions {
+  border: 0;
+  padding: 0;
+  margin: 4px 0 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.byb-sessions legend {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.byb-session {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 2px solid rgba(43, 26, 16, 0.25);
+  border-radius: 12px;
+  background: #fffaf0;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+.byb-session input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.byb-session b {
+  font-size: 16px;
+}
+.byb-session span {
+  font-size: 12.5px;
+  opacity: 0.75;
+}
+.byb-session.is-on {
+  border-color: var(--ink);
+  background: var(--coral-deep);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.byb-session.is-out:not(.is-on) {
+  opacity: 0.55;
+}
+.byb-session:has(input:focus-visible) {
+  outline: 2px solid var(--coral-deep);
+  outline-offset: 2px;
+}

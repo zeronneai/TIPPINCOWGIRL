@@ -99,30 +99,55 @@ export const TICKETED_EVENTS = {
     ticketNote: "Each ticket covers one child: a hat to customize, Christmas treats, hot cocoa, a meet and greet with the elves and an elf makeover. The elves are there from 2 to 4 PM only, so come early. Grown-ups come along free.",
     revenueNote: "paid in full, nothing to collect at the door",
   },
-  // Merry Little Pilates: Tippin' x House of Beauty at the hat bar. $85 paid
-  // in full online: a hat, charcuterie trays, a wellness shot, a Pilates
-  // class and a line dancing class.
-  // PENDIENTE (Deborah): la hora (startsAt, endsAt, timeLabel) y el cupo.
-  // Mientras tanto la venta cierra a las 9 AM del 19 y el cupo es 25.
-  "merry-little-pilates-2026": {
-    id: "merry-little-pilates-2026",
+  // Merry Little Pilates: Tippin' x House of Beauty Medspa at the hat bar,
+  // Saturday Dec 19, 9 AM to 1 PM, in two class sessions (Grissel, Dec 8).
+  // Each class is one hour: 30 minutes of Pilates and 30 of line dancing.
+  // $85 paid in full online: the class, a wellness shot, charcuterie trays
+  // and a cowgirl hat. Each session is its own event here (its own seats and
+  // folios); both share the page /pilates and the group id.
+  // PENDIENTE (Grissel/Deborah): el cupo por clase (25 por mientras) y la
+  // segunda opción de ticket que mencionan.
+  "merry-little-pilates-2026-0900": {
+    id: "merry-little-pilates-2026-0900",
+    group: "merry-little-pilates-2026",
     path: "/pilates",
     title: "Merry Little Pilates",
     subtitle: "Pilates, line dancing and your hat",
+    session: "9:00 AM class",
     // Saturday, December 19, 2026, El Paso (Mountain Standard Time, UTC-7)
     startsAt: "2026-12-19T09:00:00-07:00",
-    endsAt: "2026-12-19T12:00:00-07:00",
-    timeTbd: true,
+    endsAt: "2026-12-19T10:00:00-07:00",
     dateLabel: "Saturday, December 19",
-    timeLabel: "Time coming soon",
+    timeLabel: "9:00 AM class",
     venue: "Tippin' Cowgirl Hat Bar",
     address: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
     capacity: 25,
     priceCents: 8500,
     maxPerOrder: 4,
-    folioPrefix: "MLP",
-    stripeName: "Merry Little Pilates ticket, Dec 19 at Tippin' Cowgirl x House of Beauty",
-    ticketNote: "Each ticket includes your hat, charcuterie trays, a wellness shot, a Pilates class and a line dancing class.",
+    folioPrefix: "MLP9",
+    stripeName: "Merry Little Pilates ticket, Dec 19, 9:00 AM class (Tippin' Cowgirl x House of Beauty)",
+    ticketNote: "Each ticket includes your class (30 minutes of Pilates and 30 of line dancing), a wellness shot, charcuterie trays and your cowgirl hat.",
+    revenueNote: "paid in full, nothing to collect at the door",
+  },
+  "merry-little-pilates-2026-1030": {
+    id: "merry-little-pilates-2026-1030",
+    group: "merry-little-pilates-2026",
+    path: "/pilates",
+    title: "Merry Little Pilates",
+    subtitle: "Pilates, line dancing and your hat",
+    session: "10:30 AM class",
+    startsAt: "2026-12-19T10:30:00-07:00",
+    endsAt: "2026-12-19T11:30:00-07:00",
+    dateLabel: "Saturday, December 19",
+    timeLabel: "10:30 AM class",
+    venue: "Tippin' Cowgirl Hat Bar",
+    address: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
+    capacity: 25,
+    priceCents: 8500,
+    maxPerOrder: 4,
+    folioPrefix: "MLP10",
+    stripeName: "Merry Little Pilates ticket, Dec 19, 10:30 AM class (Tippin' Cowgirl x House of Beauty)",
+    ticketNote: "Each ticket includes your class (30 minutes of Pilates and 30 of line dancing), a wellness shot, charcuterie trays and your cowgirl hat.",
     revenueNote: "paid in full, nothing to collect at the door",
   },
 };

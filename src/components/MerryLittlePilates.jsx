@@ -18,13 +18,14 @@ import { getTicketedEvent, money } from "../events/ticketed.js";
 import TicketedEvent from "./TicketedEvent.jsx";
 import "./MerryLittlePilates.css";
 
-const EVENT = getTicketedEvent("merry-little-pilates-2026");
+// dos clases (9:00 y 10:30 AM), cada una con sus lugares; el comprador escoge la hora en el formulario
+const EVENT = getTicketedEvent("merry-little-pilates-2026-0900");
 const PRICE = money(EVENT.priceCents);
 
 const INCLUDED = [
   { icon: "🤠", label: "Your hat" },
-  { icon: "🧘‍♀️", label: "Pilates class" },
-  { icon: "👢", label: "Line dancing class" },
+  { icon: "🧘‍♀️", label: "30 min of Pilates" },
+  { icon: "👢", label: "30 min of line dancing" },
   { icon: "🥂", label: "Wellness shot" },
   { icon: "🧀", label: "Charcuterie trays" },
 ];
@@ -147,15 +148,15 @@ function EnvelopeIntro() {
 const CONTENT = {
   pageClass: "byb--mlp",
   decor: <EnvelopeIntro />,
-  kicker: "Tippin' Cowgirl x House of Beauty",
+  kicker: "Tippin' Cowgirl x House of Beauty Medspa",
   title: (
     <>
       Merry Little <span>Pilates</span>
     </>
   ),
   facts: [
-    { b: EVENT.dateLabel, span: EVENT.timeLabel },
-    { b: EVENT.venue, span: "Limited seats" },
+    { b: EVENT.dateLabel, span: "9 AM to 1 PM" },
+    { b: "Two classes", span: "9:00 or 10:30 AM" },
   ],
   // hecha con código: el sombrero crema sobre terciopelo vino con luces
   media: { poster: "/events/merry-little-pilates/hero.jpg" },
@@ -165,7 +166,11 @@ const CONTENT = {
     <>
       <p>
         Pilates, line dancing and a brand new hat, all with a little Christmas magic 🎄 We're teaming up with{" "}
-        <b>House of Beauty</b> for a very merry day at the hat bar.
+        <b>House of Beauty Medspa</b> for a very merry morning at the hat bar.
+      </p>
+      <p className="byb-special">
+        <b>Two classes: 9:00 AM or 10:30 AM.</b> Each one is an hour, 30 minutes of Pilates and 30 minutes of line
+        dancing. Pick your time when you get your ticket.
       </p>
       <ul className="mlp-included">
         {INCLUDED.map((it) => (
@@ -183,11 +188,12 @@ const CONTENT = {
     body: (
       <>
         <p>
-          <b>{PRICE} per person</b>, everything included: your hat, charcuterie trays, a wellness shot, a Pilates class
-          and a line dancing class.
+          <b>{PRICE} per person</b>, everything included: your class (Pilates and line dancing), a wellness shot,
+          charcuterie trays and your cowgirl hat.
         </p>
+        <p>📍 {EVENT.venue}, The Shoppes at Solana, El Paso.</p>
         <p className="byb-special">
-          <b>Seats are limited,</b> so grab yours before they're gone.
+          <b>Seats are limited in each class,</b> so grab yours before they're gone.
         </p>
       </>
     ),
@@ -203,7 +209,7 @@ const CONTENT = {
     payLabel: (total) => `Pay ${total} and save my spot`,
   },
   calendarDetails:
-    "Merry Little Pilates, Tippin' Cowgirl x House of Beauty. Bring your ticket number. Your ticket includes your hat, charcuterie trays, a wellness shot, a Pilates class and a line dancing class.",
+    "Merry Little Pilates, Tippin' Cowgirl x House of Beauty Medspa. Bring your ticket number. Your ticket includes your class (30 minutes of Pilates and 30 of line dancing), a wellness shot, charcuterie trays and your cowgirl hat.",
 };
 
 export default function MerryLittlePilates({ path }) {

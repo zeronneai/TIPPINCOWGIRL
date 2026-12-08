@@ -144,15 +144,14 @@ export const UPCOMING_EVENTS = [
     id: "merry-little-pilates",
     kicker: "A very merry wellness day",
     title: "Merry Little Pilates",
-    // Hora y precio pendientes de Deborah: agregar time/start/end y el precio en note cuando los confirme.
-    sessions: [{ date: "2026-12-19", day: "Saturday, December 19" }],
+    sessions: [{ date: "2026-12-19", day: "Saturday, December 19", time: "9 AM TO 1 PM, classes at 9:00 and 10:30 AM", start: "09:00", end: "13:00" }],
     place: "Tippin' Cowgirl Hat Bar, The Shoppes at Solana",
     mapsQuery: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
-    partner: "House of Beauty",
+    partner: "House of Beauty Medspa",
     note: "$85, hat included. Limited seats",
     cta: { href: "/pilates", label: "Get tickets" },
     blurb:
-      "Pilates, line dancing and custom hats, all with a little Christmas magic. Your ticket includes a hat, charcuterie trays, a wellness shot, a Pilates class and a line dancing class. We're teaming up with House of Beauty for a holiday event you don't want to miss.",
+      "Pilates, line dancing and custom hats, all with a little Christmas magic. Pick the 9:00 or the 10:30 AM class: an hour of Pilates and line dancing, plus a wellness shot, charcuterie trays and your cowgirl hat. We're teaming up with House of Beauty for a holiday event you don't want to miss.",
   },
 ];
 

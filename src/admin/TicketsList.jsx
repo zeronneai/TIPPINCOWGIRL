@@ -81,7 +81,7 @@ export default function TicketsList() {
             <select className="ad-input" value={eventId} onChange={(e) => setEventId(e.target.value)} aria-label="Event">
               {EVENTS.map((e) => (
                 <option key={e.id} value={e.id}>
-                  {e.title} ({e.dateLabel})
+                  {e.title} ({e.dateLabel}{e.session ? `, ${e.session}` : ""})
                 </option>
               ))}
             </select>

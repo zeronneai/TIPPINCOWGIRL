@@ -11,8 +11,8 @@
 // The look is BringYourBoo.css (byb-* classes), shared by every event.
 // ---------------------------------------------------------------------------
 
-import { useEffect, useRef, useState } from "react";
-import { TICKET_LIMITS, cleanTicketRequest, money, salesOpen } from "../events/ticketed.js";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { TICKETED_EVENTS, TICKET_LIMITS, cleanTicketRequest, getTicketedEvent, money, salesOpen } from "../events/ticketed.js";
 // the rider on its own, no badge behind it
 import logo from "/logo-rider.png";
 import "./BringYourBoo.css";
@@ -102,14 +102,32 @@ const scrollToTickets = (e) => {
 // ---- the event page -------------------------------------------------------------------------
 function EventPage({ event, content: c }) {
   usePageMeta(`${event.title}: ${event.subtitle} | Tippin' Cowgirl`);
-  const [seats, setSeats] = useState({ remaining: null, open: salesOpen(event) });
+  // An event in several sessions (same page, one event per class time, see
+  // `group` in ticketed.js): the buyer picks the time, each has its own seats.
+  const sessions = useMemo(
+    () =>
+      event.group
+        ? Object.values(TICKETED_EVENTS)
+            .filter((e) => e.group === event.group)
+            .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
+        : [event],
+    [event],
+  );
+  const [pickedId, setPickedId] = useState(sessions[0].id);
+  const [seatsById, setSeatsById] = useState({});
+  const picked = sessions.find((s) => s.id === pickedId) || sessions[0];
+  const seats = seatsById[picked.id] || { remaining: null, open: salesOpen(picked) };
   const cancelled = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("cancelled") === "1";
 
   const loadSeats = () =>
-    fetch(`/api/tickets?event=${event.id}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setSeats({ remaining: d.remaining, open: d.open }))
-      .catch(() => {});
+    Promise.all(
+      sessions.map((s) =>
+        fetch(`/api/tickets?event=${s.id}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => d && setSeatsById((x) => ({ ...x, [s.id]: { remaining: d.remaining, open: d.open } })))
+          .catch(() => {}),
+      ),
+    );
   useEffect(() => {
     loadSeats();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -182,18 +200,44 @@ function EventPage({ event, content: c }) {
               Checkout was cancelled, nothing was charged. You can try again below.
             </p>
           )}
+          {sessions.length > 1 && (
+            <fieldset className="byb-sessions">
+              <legend className="byb-label">Pick your class</legend>
+              {sessions.map((s) => {
+                const st = seatsById[s.id];
+                const out = st?.remaining === 0 || (st && !st.open);
+                return (
+                  <label key={s.id} className={`byb-session${s.id === picked.id ? " is-on" : ""}${out ? " is-out" : ""}`}>
+                    <input
+                      type="radio"
+                      name="byb-session"
+                      value={s.id}
+                      checked={s.id === picked.id}
+                      onChange={() => setPickedId(s.id)}
+                    />
+                    <b>{s.session || s.timeLabel}</b>
+                    <span>{out ? "Sold out" : st?.remaining > 0 && st.remaining <= FEW_LEFT ? "Almost sold out" : s.dateLabel}</span>
+                  </label>
+                );
+              })}
+            </fieldset>
+          )}
           {!seats.open ? (
-            <p className="byb-closed">Ticket sales for this event are closed. Follow us for the next one!</p>
+            <p className="byb-closed">
+              {sessions.length > 1
+                ? "Sales for this class are closed. Try the other time, or follow us for the next one!"
+                : "Ticket sales for this event are closed. Follow us for the next one!"}
+            </p>
           ) : soldOut ? (
             <p className="byb-closed">
-              This event is sold out 🖤 DM{" "}
+              {sessions.length > 1 ? "This class is sold out 🖤 Try the other time, or DM" : "This event is sold out 🖤 DM"}{" "}
               <a href={IG} target="_blank" rel="noopener noreferrer">
                 @_tippincowgirl
               </a>{" "}
               to join the waitlist.
             </p>
           ) : (
-            <TicketForm event={event} form={c.form} remaining={seats.remaining} onSeatsChanged={loadSeats} />
+            <TicketForm event={picked} form={c.form} remaining={seats.remaining} onSeatsChanged={loadSeats} />
           )}
         </section>
 
@@ -397,6 +441,8 @@ function TicketView({ event, content: c }) {
   }, [sessionId]);
 
   const t = state.ticket;
+  // eventos con varias sesiones (la misma página): la del ticket manda
+  const ev = (t?.eventId && getTicketedEvent(t.eventId)) || event;
   return (
     <div className={`byb-page${c.pageClass ? ` ${c.pageClass}` : ""}`}>
       {c.decor}
@@ -434,20 +480,20 @@ function TicketView({ event, content: c }) {
               <div className="byb-ticket-cut" aria-hidden />
               <p className="byb-ticket-when">
                 <b>
-                  {event.dateLabel}, {event.timeLabel}
+                  {ev.dateLabel}, {ev.timeLabel}
                 </b>
                 <br />
-                {event.venue}
-                {event.address && (
+                {ev.venue}
+                {ev.address && (
                   <>
                     <br />
-                    {event.address}
+                    {ev.address}
                   </>
                 )}
               </p>
             </section>
-            <p className="byb-small byb-center-text">Show this screen or your ticket number at the door. We also emailed it to you. {event.ticketNote}</p>
-            <a className="byb-btn" href={calendarLink(event, c.calendarDetails)} target="_blank" rel="noopener noreferrer">
+            <p className="byb-small byb-center-text">Show this screen or your ticket number at the door. We also emailed it to you. {ev.ticketNote}</p>
+            <a className="byb-btn" href={calendarLink(ev, c.calendarDetails)} target="_blank" rel="noopener noreferrer">
               Add to my calendar
             </a>
           </>

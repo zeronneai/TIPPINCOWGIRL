@@ -284,7 +284,8 @@ test("Santa's Little Hat Makers is what Deborah asked for", () => {
   assert.equal(salesOpen(elf, Date.parse("2026-12-06T14:00:00-07:00")), false, "sales close when it starts");
   assert.ok(!/[–—]/.test(JSON.stringify(elf)), "no long dashes");
   const prefixes = Object.values(TICKETED_EVENTS).map((e) => e.folioPrefix);
-  const paths = Object.values(TICKETED_EVENTS).map((e) => e.path);
+  // the sessions of one event (same group) share their page
+  const paths = [...new Map(Object.values(TICKETED_EVENTS).map((e) => [e.group || e.id, e.path])).values()];
   assert.equal(new Set(prefixes).size, prefixes.length, "every event has its own folio prefix");
   assert.equal(new Set(paths).size, paths.length, "every event has its own page");
 });
@@ -300,18 +301,26 @@ test("Santa's Little Hat Makers: the email and the notice", () => {
   assert.match(notice.text, /Guest: Mia and Leo/);
 });
 
-// ---- Merry Little Pilates: Tippin' x House of Beauty ------------------------------------------
-test("Merry Little Pilates is what Deborah asked for", () => {
-  const mlp = getTicketedEvent("merry-little-pilates-2026");
-  assert.equal(mlp.path, "/pilates");
-  assert.equal(mlp.priceCents, 8500, "$85 per person, paid in full online");
-  assert.equal(mlp.balanceCents, undefined, "nothing to collect at the door");
-  assert.equal(mlp.folioPrefix, "MLP");
-  assert.match(mlp.ticketNote, /hat.*charcuterie.*wellness shot.*Pilates.*line dancing/);
-  assert.equal(salesOpen(mlp, Date.parse("2026-12-18T12:00:00-07:00")), true);
-  assert.ok(!/[–—]/.test(JSON.stringify(mlp)), "no long dashes");
-  const row = { event_id: mlp.id, folio: "MLP-001", name: "Ana Ruiz", guest_name: null, quantity: 1, email: "ana@example.com", phone: "915", amount_cents: 8500, stripe_session_id: "cs_test_abcdefghijkl" };
+// ---- Merry Little Pilates: Tippin' x House of Beauty, two classes ---------------------------
+test("Merry Little Pilates: two classes on one page, $85", () => {
+  const nine = getTicketedEvent("merry-little-pilates-2026-0900");
+  const ten = getTicketedEvent("merry-little-pilates-2026-1030");
+  for (const e of [nine, ten]) {
+    assert.equal(e.path, "/pilates");
+    assert.equal(e.group, "merry-little-pilates-2026");
+    assert.equal(e.priceCents, 8500, "$85 per person, paid in full online");
+    assert.equal(e.balanceCents, undefined, "nothing to collect at the door");
+    assert.match(e.ticketNote, /Pilates.*line dancing.*wellness shot.*charcuterie.*hat/);
+    assert.ok(!/[–—]/.test(JSON.stringify(e)), "no long dashes");
+  }
+  assert.equal(new Date(nine.startsAt).toISOString(), "2026-12-19T16:00:00.000Z", "9:00 AM in El Paso (MST)");
+  assert.equal(new Date(ten.startsAt).toISOString(), "2026-12-19T17:30:00.000Z", "10:30 AM");
+  assert.notEqual(nine.folioPrefix, ten.folioPrefix, "each class has its own folios");
+  assert.equal(salesOpen(ten, Date.parse("2026-12-19T10:00:00-07:00")), true, "the 10:30 class still sells during the first one");
+  assert.equal(salesOpen(nine, Date.parse("2026-12-19T09:00:00-07:00")), false);
+  const row = { event_id: ten.id, folio: "MLP10-001", name: "Ana Ruiz", guest_name: null, quantity: 1, email: "ana@example.com", phone: "915", amount_cents: 8500, stripe_session_id: "cs_test_abcdefghijkl" };
   const mail = buildTicketEmail(row, { baseUrl: "https://tippincowgirl.com" });
-  assert.match(mail.subject, /^Your ticket MLP-001: Merry Little Pilates, Saturday, December 19/);
+  assert.match(mail.subject, /^Your ticket MLP10-001: Merry Little Pilates, Saturday, December 19/);
+  assert.match(mail.text, /10:30 AM class/);
   assert.match(mail.text, /https:\/\/tippincowgirl\.com\/pilates\/ticket\?session_id=/);
 });
