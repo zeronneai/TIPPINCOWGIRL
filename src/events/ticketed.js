@@ -105,8 +105,8 @@ export const TICKETED_EVENTS = {
   // $85 paid in full online: the class, a wellness shot, charcuterie trays
   // and a cowgirl hat. Each session is its own event here (its own seats and
   // folios); both share the page /pilates and the group id.
-  // PENDIENTE (Grissel/Deborah): el cupo por clase (25 por mientras) y la
-  // segunda opción de ticket que mencionan.
+  // 12 lugares por clase (ZERO, Dec 14). PENDIENTE (Grissel): si habrá una
+  // segunda opción de ticket.
   "merry-little-pilates-2026-0900": {
     id: "merry-little-pilates-2026-0900",
     group: "merry-little-pilates-2026",
@@ -121,7 +121,7 @@ export const TICKETED_EVENTS = {
     timeLabel: "9:00 AM class",
     venue: "Tippin' Cowgirl Hat Bar",
     address: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
-    capacity: 25,
+    capacity: 12,
     priceCents: 8500,
     maxPerOrder: 4,
     folioPrefix: "MLP9",
@@ -142,7 +142,7 @@ export const TICKETED_EVENTS = {
     timeLabel: "10:30 AM class",
     venue: "Tippin' Cowgirl Hat Bar",
     address: "The Shoppes at Solana, 750 Sunland Park Dr, El Paso, TX 79912",
-    capacity: 25,
+    capacity: 12,
     priceCents: 8500,
     maxPerOrder: 4,
     folioPrefix: "MLP10",
