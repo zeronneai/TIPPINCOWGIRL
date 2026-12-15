@@ -141,6 +141,20 @@ export const UPCOMING_EVENTS = [
       "Kids' Christmas hat decorating with treats, hot cocoa, an elf makeover and a meet and greet with Santa's elves (the elves are here 2 to 4 PM). Santa and Mrs. Claus will be there too. Drop off a toy at the hat bar for El Paso Children's Hospital and get a raffle entry.",
   },
   {
+    id: "texas-christmas-market",
+    kicker: "A Texas Christmas Market",
+    title: "Pop-Up Hat Bar",
+    sessions: [
+      { date: "2026-12-18", day: "Friday, December 18", time: "4 PM TO 9 PM", start: "16:00", end: "21:00" },
+      { date: "2026-12-19", day: "Saturday, December 19", time: "4 PM TO 9 PM", start: "16:00", end: "21:00" },
+    ],
+    place: "The Fountains at Farah",
+    mapsQuery: "The Fountains at Farah, 8889 Gateway Blvd W, El Paso, TX 79925",
+    partner: "The Fountains at Farah",
+    blurb:
+      "Find our pop-up hat bar at A Texas Christmas Market! Shop custom hats and holiday gifts with a Western twist, and build your look right there.",
+  },
+  {
     id: "merry-little-pilates",
     kicker: "A very merry wellness day",
     title: "Merry Little Pilates",
