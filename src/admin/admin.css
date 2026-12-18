@@ -2357,9 +2357,6 @@ a.ad-kpi:hover {
   padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
   overflow: hidden;
 }
-.gw-stage.is-present .gw-stage-h {
-  margin-bottom: 6px;
-}
 .gw-stage.is-present .gw-stage-h .gw-num {
   display: none;
 }
@@ -2470,7 +2467,23 @@ a.ad-kpi:hover {
 .gw-stage.is-present .gw-stage-h > div:nth-child(2) {
   display: none;
 }
-.gw-stage.is-present .gw-controls {
-  margin: 0 auto;
-  justify-content: center;
+/* full screen shows only the wheel: the settings hide, Exit floats in a corner */
+.gw-stage.is-present .gw-stage-h {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  width: auto;
+  margin: 0;
+  z-index: 3;
+}
+.gw-stage.is-present .gw-controls .ad-seg,
+.gw-stage.is-present .gw-controls .ad-iconbtn {
+  display: none;
+}
+.gw-stage.is-present .gw-controls [data-testid="gw-full"] {
+  opacity: 0.55;
+}
+.gw-stage.is-present .gw-controls [data-testid="gw-full"]:hover,
+.gw-stage.is-present .gw-controls [data-testid="gw-full"]:focus-visible {
+  opacity: 1;
 }

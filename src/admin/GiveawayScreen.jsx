@@ -616,7 +616,7 @@ function Wheel({ entries, speed, setSpeed, sound, setSound, title, onConfirm, on
           <button type="button" className="ad-iconbtn" aria-pressed={sound} aria-label={sound ? "Sound on" : "Sound off"} onClick={() => setSound(!sound)} title={sound ? "Sound on" : "Sound off"}>
             <span aria-hidden style={{ fontSize: 16 }}>{sound ? "🔊" : "🔇"}</span>
           </button>
-          <button type="button" className={`ad-btn ad-btn--sm ${present ? "" : "ad-btn--ghost"}`} onClick={fullscreen} data-testid="gw-full">
+          <button type="button" className="ad-btn ad-btn--sm ad-btn--ghost" onClick={fullscreen} data-testid="gw-full">
             {present ? "Exit" : "Full screen"}
           </button>
         </div>
