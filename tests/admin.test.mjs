@@ -261,6 +261,16 @@ test("the portal never sends anything itself: no fetch, no email or WhatsApp API
       assert.equal((text.match(/\bfetch\(/g) || []).length, 4, f);
       text = text.replace(/\bfetch\("\/api\/content"/, "").replace(/\bfetch\(up\.url/g, "").replace(/\bfetch\(i\.url\)/, "");
     }
+    // the Giveaway helpers hold a script AS TEXT that staff copy and paste in
+    // Chrome's console on instagram.com: the portal never runs it. Its one
+    // fetch reads Instagram's own comments endpoint, and it is a GET.
+    if (f.endsWith(`${path.sep}giveaway.js`)) {
+      assert.equal((text.match(/\bfetch\(/g) || []).length, 1, f);
+      assert.match(text, /export const CONSOLE_SCRIPT = `/);
+      assert.match(text, /await fetch\("\/api\/v1\/media\/" \+ id \+ "\/comments\//);
+      assert.doesNotMatch(text, /method:\s*["'](POST|PUT|PATCH|DELETE)/i, f);
+      text = text.replace(/await fetch\("\/api\/v1\/media\//, "").replace(/"X-Requested-With": "XMLHttpRequest"/, "");
+    }
     // the Gift cards screen talks only to our own /api/gift (staff checked on
     // the server, which does the emailing); "resend" there is the name of an
     // action, and WhatsApp is a wa.me link the person clicks, never an API
