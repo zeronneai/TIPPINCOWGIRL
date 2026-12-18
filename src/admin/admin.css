@@ -2341,14 +2341,34 @@ a.ad-kpi:hover {
   font-size: 17px;
   padding: 14px 30px;
 }
-.gw-stage:fullscreen {
-  background: var(--ad-bg);
+.gw-stage.is-present {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: auto;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
   border-radius: 0;
+  box-shadow: none;
+  background: var(--ad-bg);
   justify-content: center;
-  padding: 24px;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  overflow: hidden;
 }
-.gw-stage:fullscreen .gw-ticker {
-  font-size: clamp(32px, 6vw, 64px);
+.gw-stage.is-present .gw-stage-h {
+  margin-bottom: 6px;
+}
+.gw-stage.is-present .gw-stage-h .gw-num {
+  display: none;
+}
+.gw-stage.is-present .gw-ticker {
+  font-size: clamp(30px, 7vw, 64px);
+  margin-bottom: 18px;
+}
+.gw-stage.is-present .gw-spin {
+  margin-top: 16px;
 }
 
 /* the winner */
@@ -2446,4 +2466,11 @@ a.ad-kpi:hover {
   margin: 14px 0 0 !important;
   font-weight: 800;
   color: var(--ad-ink) !important;
+}
+.gw-stage.is-present .gw-stage-h > div:nth-child(2) {
+  display: none;
+}
+.gw-stage.is-present .gw-controls {
+  margin: 0 auto;
+  justify-content: center;
 }

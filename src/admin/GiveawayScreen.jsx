@@ -384,25 +384,63 @@ function Wheel({ entries, speed, setSpeed, sound, setSound, title, onConfirm, on
   const audio = useAudio(sound);
   const n = entries.length;
 
-  // size to the card
+  // Full screen: the stage covers the whole window (works on every phone,
+  // iPhone included, where Safari has no real full screen for a page), and
+  // where the browser allows it, real full screen on top.
+  const [present, setPresent] = useState(false);
+  const realFs = useRef(false);
+  const wheelBox = useRef(null);
+
+  // size to the card, or to the screen when presenting
   useEffect(() => {
     const el = stage.current;
     if (!el) return undefined;
     const fit = () => {
-      const full = document.fullscreenElement === el;
       const w = el.clientWidth - 24;
-      const h = full ? window.innerHeight - 170 : 640;
-      setSize(Math.max(260, Math.min(w, h)));
+      let h = 640;
+      if (present) {
+        const vh = window.visualViewport?.height || window.innerHeight;
+        const used = el.scrollHeight - (wheelBox.current?.offsetHeight || 0);
+        h = vh - used - 8;
+      }
+      setSize((old) => {
+        const next = Math.max(220, Math.floor(Math.min(w, h)));
+        return Math.abs(next - old) > 2 ? next : old;
+      });
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
-    document.addEventListener("fullscreenchange", fit);
+    window.addEventListener("resize", fit);
+    window.visualViewport?.addEventListener("resize", fit);
     return () => {
       ro.disconnect();
-      document.removeEventListener("fullscreenchange", fit);
+      window.removeEventListener("resize", fit);
+      window.visualViewport?.removeEventListener("resize", fit);
     };
-  }, []);
+  }, [present]);
+
+  useEffect(() => {
+    if (!present) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && !document.fullscreenElement && setPresent(false);
+    const onFs = () => {
+      if (realFs.current && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+        realFs.current = false;
+        setPresent(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("fullscreenchange", onFs);
+    document.addEventListener("webkitfullscreenchange", onFs);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", onFs);
+      document.removeEventListener("webkitfullscreenchange", onFs);
+    };
+  }, [present]);
 
   // the wheel face, drawn once per entries/size, then only rotated
   useEffect(() => {
@@ -537,12 +575,30 @@ function Wheel({ entries, speed, setSpeed, sound, setSound, title, onConfirm, on
   const fullscreen = () => {
     const el = stage.current;
     if (!el) return;
-    if (document.fullscreenElement) document.exitFullscreen?.();
-    else el.requestFullscreen?.().catch(() => {});
+    if (present) {
+      setPresent(false);
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.();
+      realFs.current = false;
+      return;
+    }
+    setPresent(true);
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(el);
+        realFs.current = true;
+        p?.catch?.(() => {
+          realFs.current = false;
+        });
+      } catch {
+        realFs.current = false;
+      }
+    }
   };
 
   return (
-    <section className="ad-card gw-stage" ref={stage} style={{ marginTop: 16 }}>
+    <section className={`ad-card gw-stage${present ? " is-present" : ""}`} ref={stage} style={{ marginTop: present ? 0 : 16 }} data-testid="gw-stage">
       <div className="ad-card-h gw-stage-h">
         <span className="gw-num">3</span>
         <div>
@@ -560,15 +616,15 @@ function Wheel({ entries, speed, setSpeed, sound, setSound, title, onConfirm, on
           <button type="button" className="ad-iconbtn" aria-pressed={sound} aria-label={sound ? "Sound on" : "Sound off"} onClick={() => setSound(!sound)} title={sound ? "Sound on" : "Sound off"}>
             <span aria-hidden style={{ fontSize: 16 }}>{sound ? "🔊" : "🔇"}</span>
           </button>
-          <button type="button" className="ad-btn ad-btn--ghost ad-btn--sm" onClick={fullscreen}>
-            Full screen
+          <button type="button" className={`ad-btn ad-btn--sm ${present ? "" : "ad-btn--ghost"}`} onClick={fullscreen} data-testid="gw-full">
+            {present ? "Exit" : "Full screen"}
           </button>
         </div>
       </div>
 
       <div className="gw-ticker" ref={ticker} aria-live="off" data-testid="gw-ticker" />
 
-      <div className="gw-wheel" style={{ width: size, height: size }}>
+      <div className="gw-wheel" ref={wheelBox} style={{ width: size, height: size }}>
         <span className="gw-pointer" aria-hidden />
         <canvas ref={canvas} style={{ width: size, height: size }} aria-label={`Wheel with ${n} entries`} role="img" />
         <img className="gw-hub" src={logo} alt="" />
