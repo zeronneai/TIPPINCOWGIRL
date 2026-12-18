@@ -11,6 +11,7 @@ import TicketsList from "./TicketsList.jsx";
 import GiftCardsScreen from "./GiftCardsScreen.jsx";
 import WebsiteScreen from "./WebsiteScreen.jsx";
 import ContentScreen from "./ContentScreen.jsx";
+import GiveawayScreen from "./GiveawayScreen.jsx";
 import { excludeDemo } from "./format.js";
 import { supabase } from "./supabase.js";
 import { Bare, DemoProvider, Shell, logo, useDemo } from "./ui.jsx";
@@ -29,6 +30,7 @@ import { Bare, DemoProvider, Shell, logo, useDemo } from "./ui.jsx";
 //   /admin/gifts            $25 gift cards: online and in store, WhatsApp/email
 //   /admin/website          site visits, from Roots Engine (api/web-stats.js)
 //   /admin/content          social posts to approve, from Roots Engine (api/content.js)
+//   /admin/giveaway         Instagram giveaway: load the comments, spin the wheel
 //
 // Sign in is Supabase Auth with email and password. A person who signs in
 // but is not in the `staff` table is signed straight back out with the same
@@ -82,6 +84,7 @@ function route(path) {
   if (path === "/admin/gifts") return { section: "gifts", screen: "gifts" };
   if (path === "/admin/website") return { section: "website", screen: "website" };
   if (path === "/admin/content") return { section: "content", screen: "content" };
+  if (path === "/admin/giveaway") return { section: "giveaway", screen: "giveaway" };
   return { section: "dashboard", screen: "dashboard" };
 }
 
@@ -181,6 +184,7 @@ function Gate({ path }) {
       {r.screen === "gifts" && <GiftCardsScreen />}
       {r.screen === "website" && <WebsiteScreen />}
       {r.screen === "content" && <ContentScreen />}
+      {r.screen === "giveaway" && <GiveawayScreen />}
       {r.screen === "dashboard" && <Dashboard />}
     </Shell>
   );

@@ -89,6 +89,7 @@ const P = {
   ticket: "M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4zM14.5 6v12",
   video: "M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM10 9.5v5l4.5-2.5z",
   web: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9M12 3C9.6 5.6 8.4 8.6 8.4 12s1.2 6.4 3.6 9",
+  wheel: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
   out: "M14 5h4.5A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14M10 16l-4-4 4-4M6 12h9",
 };
 
@@ -192,6 +193,7 @@ const SECTIONS = [
   { id: "tickets", href: "/admin/tickets", label: "Tickets", icon: "ticket" },
   { id: "gifts", href: "/admin/gifts", label: "Gift cards", short: "Gifts", icon: "gift" },
   { id: "content", href: "/admin/content", label: "Content", icon: "video" },
+  { id: "giveaway", href: "/admin/giveaway", label: "Giveaway", short: "Prize", icon: "wheel" },
   { id: "website", href: "/admin/website", label: "Website", icon: "web" },
 ];
 

@@ -28,6 +28,16 @@ phone they are in a tab bar at the bottom.
   each month has, so the busy months stand out. Click a booking to open it
   in a side panel without leaving the calendar. On a phone the days show
   dots, and the bookings of the day you tap are listed underneath.
+- **Giveaway**: picks the winner of an Instagram giveaway. Load the
+  comments of the post (a CSV, Excel, JSON or TXT file from a Chrome
+  comment exporter, or the comments pasted from Instagram), set the rules
+  (friends tagged, one entry per person or per comment, accounts left
+  out, past winners left out) and spin the wheel: Quick (10 s), Suspense
+  (20 s) or Drama (35 s), with sound and a Full screen button for
+  recording. The winner is chosen fairly before the wheel spins. Check that
+  the winner follows Tippin' Cowgirl (their profile shows **Follow back**),
+  then **Confirm winner** or **Does not qualify** to spin again without
+  them. Winners are saved on that computer and left out of the next draws.
 - **Settings** is a placeholder for later.
 
 **Contact buttons.** A booking's page and an order's page have big
