@@ -312,3 +312,40 @@ export function fairIndex(n, rand = null) {
   }
   return Math.floor(Math.random() * n);
 }
+
+// ---- the console script: paste it in Chrome's console on the Instagram post ----------------
+// Reads the comments the way instagram.com itself does (the signed in session, a few seconds
+// between pages so the account is not flagged) and downloads them as a CSV for this screen.
+export const CONSOLE_SCRIPT = `(async () => {
+  const code = (location.pathname.match(/\\/(?:p|reel|reels|tv)\\/([A-Za-z0-9_-]+)/) || [])[1];
+  if (!code) return alert("Open the giveaway post first (instagram.com/p/...), then paste this again.");
+  const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  let id = 0n;
+  for (const ch of code.slice(0, 11)) id = id * 64n + BigInt(ABC.indexOf(ch));
+  const headers = { "X-IG-App-ID": "936619743392459", "X-Requested-With": "XMLHttpRequest" };
+  const rows = [], seen = new Set();
+  let cursor = "", page = 0;
+  while (true) {
+    const r = await fetch("/api/v1/media/" + id + "/comments/?can_support_threading=true&permalink_enabled=false" + cursor, { headers, credentials: "include" });
+    if (!r.ok) { console.warn("Instagram answered " + r.status + ", saving what we have."); break; }
+    const j = await r.json();
+    for (const c of j.comments || []) {
+      if (seen.has(c.pk)) continue;
+      seen.add(c.pk);
+      rows.push([c.user && c.user.username || "", String(c.text || "").replace(/\\s+/g, " "), new Date((c.created_at || 0) * 1000).toISOString()]);
+    }
+    page++;
+    console.log("Page " + page + ": " + rows.length + " comments so far");
+    if (j.next_min_id) cursor = "&min_id=" + encodeURIComponent(j.next_min_id);
+    else if (j.next_max_id) cursor = "&max_id=" + encodeURIComponent(j.next_max_id);
+    else break;
+    await new Promise((s) => setTimeout(s, 2000 + Math.random() * 1500));
+  }
+  const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = "Username,Comment,Date\\n" + rows.map((r) => r.map(q).join(",")).join("\\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\\uFEFF" + csv], { type: "text/csv" }));
+  a.download = "giveaway-comments-" + code + ".csv";
+  a.click();
+  console.log("Done: " + rows.length + " comments downloaded. Drop the file in the portal.");
+})();`;

@@ -2442,3 +2442,8 @@ a.ad-kpi:hover {
 .gw-step .ad-card-h > div:last-child {
   margin-left: 0;
 }
+.gw-help-h {
+  margin: 14px 0 0 !important;
+  font-weight: 800;
+  color: var(--ad-ink) !important;
+}

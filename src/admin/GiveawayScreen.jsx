@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { buildEntries, fairIndex, parseHandles, readCommentsFile, textToComments } from "./giveaway.js";
+import { CONSOLE_SCRIPT, buildEntries, fairIndex, parseHandles, readCommentsFile, textToComments } from "./giveaway.js";
 import { Icon, PageHead, logo } from "./ui.jsx";
 
 // /admin/giveaway: pick the winner of an Instagram giveaway.
@@ -160,6 +160,14 @@ export default function GiveawayScreen() {
               <li>Click the extension, export the comments as CSV or Excel and drop the file here.</li>
             </ol>
             <p>Some exporters are free only up to 100 comments per post. If the post has more, check the file has them all.</p>
+            <p className="gw-help-h">No extension? Use the console</p>
+            <ol>
+              <li>On a computer, in Chrome, sign in to Instagram (any account works if the profile is public) and open the giveaway post.</li>
+              <li>Press F12 (Mac: Cmd + Option + J) and open the Console tab.</li>
+              <li>Copy the script, paste it there and press Enter. The first time, Chrome asks you to type allow pasting.</li>
+              <li>Wait until it says Done. A CSV downloads by itself: drop it here.</li>
+            </ol>
+            <CopyScript />
           </details>
         </section>
 
@@ -301,6 +309,28 @@ export default function GiveawayScreen() {
         )}
       </section>
     </>
+  );
+}
+
+function CopyScript() {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className="ad-btn ad-btn--sm"
+      data-testid="gw-copy-script"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(CONSOLE_SCRIPT);
+          setDone(true);
+          setTimeout(() => setDone(false), 2000);
+        } catch {
+          window.prompt("Copy the script:", CONSOLE_SCRIPT);
+        }
+      }}
+    >
+      {done ? "Copied" : "Copy the script"}
+    </button>
   );
 }
 
