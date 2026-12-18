@@ -142,13 +142,15 @@ export async function parseXlsx(buf) {
 }
 
 // ---- rows with a header -> comments ------------------------------------------------------
-const USER_COLS = [/^user ?name$/i, /^username/i, /^(ig |instagram )?handle$/i, /^usuario/i, /^owner.?user ?name/i, /^author$/i, /user/i, /profile.?url|profile.?link|url/i, /^name$/i];
-const TEXT_COLS = [/^comment( text)?$/i, /^comentario/i, /^text$/i, /^message$/i, /^content$/i, /comment|text|message|content/i];
+const USER_COLS = [/^user ?name$/i, /^username/i, /^nombre de usuario$/i, /^(ig |instagram )?handle$/i, /^usuario$/i, /^owner.?user ?name/i, /^author$/i, /user ?name|usuario/i, /profile.?url|profile.?link|perfil|url/i, /^name$/i];
+const TEXT_COLS = [/^comment( text| content)?$/i, /^(contenido del )?comentario$/i, /^text$/i, /^message$/i, /^content$/i, /comment|comentario|text|message|content|contenido/i];
 const DATE_COLS = [/date|time|fecha|timestamp|created/i];
+// never the username or the comment: ids, pictures, dates, counts
+const NOT_MAIN = /(^|[\s_.-])id$|^id([\s_.-]|$)|avatar|picture|foto|image|date|fecha|time|likes?$|count|followers|seguidores|full ?name|nombre completo/i;
 
-const findCol = (header, patterns, skip = []) => {
+const findCol = (header, patterns, skip = [], avoid = null) => {
   for (const re of patterns) {
-    const i = header.findIndex((h, idx) => !skip.includes(idx) && re.test(String(h).trim()));
+    const i = header.findIndex((h, idx) => !skip.includes(idx) && !(avoid && avoid.test(String(h).trim())) && re.test(String(h).trim()));
     if (i >= 0) return i;
   }
   return -1;
@@ -157,8 +159,8 @@ const findCol = (header, patterns, skip = []) => {
 export function rowsToComments(rows) {
   if (!rows.length) return [];
   const header = rows[0].map((h) => String(h).trim());
-  let u = findCol(header, USER_COLS);
-  let t = findCol(header, TEXT_COLS, [u]);
+  let u = findCol(header, USER_COLS, [], NOT_MAIN);
+  let t = findCol(header, TEXT_COLS, [u], NOT_MAIN);
   const d = findCol(header, DATE_COLS, [u, t]);
   let body = rows.slice(1);
   if (u < 0 || t < 0) {
@@ -166,11 +168,12 @@ export function rowsToComments(rows) {
     body = rows;
     const width = Math.max(...rows.map((r) => r.length));
     const share = (i, test) => rows.filter((r) => test(String(r[i] ?? ""))).length / rows.length;
+    const handleLike = (v) => !!cleanHandle(v) && !/^\d+$/.test(v.trim()); // ids are numbers, usernames are not
     const cols = [...Array(width).keys()];
-    u = cols.sort((a, b) => share(b, (v) => !!cleanHandle(v)) - share(a, (v) => !!cleanHandle(v)))[0];
+    u = cols.sort((a, b) => share(b, handleLike) - share(a, handleLike))[0];
     const avg = (i) => rows.reduce((s, r) => s + String(r[i] ?? "").length, 0);
     t = [...Array(width).keys()].filter((i) => i !== u).sort((a, b) => avg(b) - avg(a))[0];
-    if (u === undefined || share(u, (v) => !!cleanHandle(v)) < 0.5) return [];
+    if (u === undefined || share(u, handleLike) < 0.5) return [];
   }
   return body
     .map((r) => ({ user: cleanHandle(r[u]), text: String(r[t] ?? "").trim(), date: d >= 0 ? String(r[d] ?? "") : "" }))

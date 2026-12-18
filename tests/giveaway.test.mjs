@@ -21,6 +21,15 @@ test("giveaway: CSV from an exporter, quotes and commas inside comments", () => 
   assert.equal(c[1].text, 'He said "hi" @x');
 });
 
+test("giveaway: exporter columns with ids, in English and in Spanish", () => {
+  const en = rowsToComments(parseCsv("Comment Id,User ID,Username,Full Name,Avatar,Profile URL,Comment,Published Date\n1799,5512,maria.lopez,Maria L,https://x/a.jpg,https://www.instagram.com/maria.lopez,Me! @a @b @c,2026-12-12\n"));
+  assert.deepEqual(en, [{ user: "maria.lopez", text: "Me! @a @b @c", date: "2026-12-12" }]);
+  const es = rowsToComments(parseCsv("ID del comentario,ID de usuario,Nombre de usuario,Nombre completo,Avatar,Perfil,Contenido del comentario,Fecha de publicación\n1799,5512,ana_g,Ana G,https://x/a.jpg,https://www.instagram.com/ana_g,Yo @x @y @z,2026-12-12\n"));
+  assert.deepEqual(es, [{ user: "ana_g", text: "Yo @x @y @z", date: "2026-12-12" }]);
+  const noHeader = rowsToComments(parseCsv("1799,5512,ana_g,Yo quiero @x @y @z\n1800,5513,kim22,@a\n"));
+  assert.deepEqual(noHeader.map((c) => c.user), ["ana_g", "kim22"]);
+});
+
 test("giveaway: Excel (.xlsx) file", async () => {
   const buf = await readFile(new URL("./fixtures/giveaway-comments.xlsx", import.meta.url));
   const rows = await parseXlsx(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
